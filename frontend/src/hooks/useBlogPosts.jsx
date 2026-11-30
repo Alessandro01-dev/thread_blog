@@ -9,6 +9,7 @@ const useBlogPosts = () => {
 
   const getBlogPosts = async (page, pageSize) => {
     setBlogPostsIsLoading(true);
+    setBlogPostsError(null);
     try {
       const token = localStorage.getItem("token");
       const response = await fetch(
