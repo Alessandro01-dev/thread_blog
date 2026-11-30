@@ -1,4 +1,4 @@
-import { Container, Row, Col, Spinner } from "react-bootstrap";
+import { Container, Row, Col, Spinner, Alert } from "react-bootstrap";
 import SingleArticleCard from "./singleArticleCard/SingleArticleCard";
 import useBlogPosts from "../../hooks/useBlogPosts";
 import { useEffect, useState } from "react";
@@ -6,7 +6,8 @@ import CardsListingPagination from "./cardsListingPagination/CardsListingPaginat
 import { Toaster } from "react-hot-toast";
 
 const ArticleCardsListing = () => {
-  const { getBlogPosts, blogPostsData, blogPostsIsLoading } = useBlogPosts();
+  const { getBlogPosts, blogPostsData, blogPostsIsLoading, blogPostsError } =
+    useBlogPosts();
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(4);
 
@@ -23,6 +24,11 @@ const ArticleCardsListing = () => {
 
   const hasLoadedPosts =
     !blogPostsIsLoading && blogPostsData?.blogPosts?.length > 0;
+
+  const isEmpty =
+    !blogPostsIsLoading &&
+    !blogPostsError &&
+    blogPostsData?.blogPosts?.length === 0;
 
   return (
     <>
@@ -41,6 +47,14 @@ const ArticleCardsListing = () => {
 
         <Row className="g-3">
           {blogPostsIsLoading && <Spinner className="m-auto mt-5" />}
+
+          {isEmpty && (
+            <Col>
+              <Alert variant="info" className="text-center my-4">
+                No articles found. Check back later for new content!
+              </Alert>
+            </Col>
+          )}
 
           {hasLoadedPosts &&
             blogPostsData.blogPosts.map((blogPost) => (
