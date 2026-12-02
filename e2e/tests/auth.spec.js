@@ -1,5 +1,5 @@
 const { test, expect } = require("@playwright/test");
-const { uniqueEmail, signUp, logIn, signUpAndLogIn } = require("./helpers");
+const { logIn, signUpAndLogIn } = require("./helpers");
 
 test("guest is redirected from protected page to login", async ({ page }) => {
   await page.goto("/newArticlePage");
