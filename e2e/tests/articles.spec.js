@@ -23,3 +23,17 @@ test("article details show title and comments count", async ({ page }) => {
   ).toBeVisible();
   await expect(page.locator(".comment-area-container")).toContainText("10");
 });
+
+test("comments panel lists comments and loads more", async ({ page }) => {
+  await page.goto("/");
+  await cards(page).first().click();
+
+  await page.locator(".comment-area-container p").click();
+  await expect(page.getByText("Comments (10)")).toBeVisible();
+
+  const comments = page.locator(".single-comment-main-container");
+  await expect(comments).toHaveCount(2);
+
+  await page.getByRole("button", { name: "Load more" }).click();
+  await expect(comments).toHaveCount(4);
+});

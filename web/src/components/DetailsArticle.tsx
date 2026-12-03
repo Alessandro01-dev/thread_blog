@@ -1,9 +1,18 @@
 import type { BlogPostDetails } from "@/lib/blogPosts";
+import { getBlogPostComments } from "@/lib/comments";
 import { sanitizeArticleHtml } from "@/lib/sanitize";
 import DetailsArticleInfoCard from "./DetailsArticleInfoCard";
 import CommentArea from "./CommentArea";
 
-export default function DetailsArticle({ post }: { post: BlogPostDetails }) {
+const COMMENTS_PAGE_SIZE = 2;
+
+export default async function DetailsArticle({
+  post,
+}: {
+  post: BlogPostDetails;
+}) {
+  const initial = await getBlogPostComments(post.id, 0, COMMENTS_PAGE_SIZE);
+
   return (
     <div className="container py-5 text-center">
       <div className="row">
@@ -16,7 +25,12 @@ export default function DetailsArticle({ post }: { post: BlogPostDetails }) {
             alt="cover article image"
           />
           <DetailsArticleInfoCard post={post} />
-          <CommentArea totalComments={post.totalComments} />
+          <CommentArea
+            blogPostId={post.id}
+            initialComments={initial.comments}
+            initialTotal={initial.totalComments}
+            pageSize={COMMENTS_PAGE_SIZE}
+          />
           <div
             className="article-content"
             dangerouslySetInnerHTML={{

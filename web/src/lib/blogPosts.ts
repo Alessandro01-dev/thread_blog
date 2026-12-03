@@ -1,6 +1,5 @@
 import { cache } from "react";
 import { isValidObjectId } from "mongoose";
-import { Comment } from "@/models/Comment";
 import { connectToDatabase } from "@/lib/mongodb";
 import { BlogPost } from "@/models/BlogPost";
 import "@/models/Author";
@@ -60,7 +59,6 @@ export type BlogPostDetails = {
   readTime: { value: number; unit: string };
   createdAt: string;
   author: { name: string; surname: string; avatar: string };
-  totalComments: number;
 };
 
 export const getBlogPostById = cache(
@@ -74,8 +72,6 @@ export const getBlogPostById = cache(
       .lean();
     if (!doc) return null;
 
-    const totalComments = await Comment.countDocuments({ blogPost: doc._id });
-
     const author = doc.author as unknown as {
       name: string;
       surname: string;
@@ -88,14 +84,16 @@ export const getBlogPostById = cache(
       title: doc.title,
       cover: doc.cover,
       content: doc.content,
-      readTime: { value: doc.readTime.value, unit: doc.readTime.unit },
+      readTime: {
+        value: doc.readTime?.value ?? 0,
+        unit: doc.readTime?.unit ?? "minutes",
+      },
       createdAt: new Date(createdAt).toISOString(),
       author: {
         name: author?.name ?? "Unknown",
         surname: author?.surname ?? "",
         avatar: author?.avatar ?? "",
       },
-      totalComments,
     };
   },
 );
