@@ -1,18 +1,13 @@
-import { getBlogPosts } from "@/lib/blogPosts";
+import ArticleCardsListing from "@/components/ArticleCardsListing";
 
-export default async function Home() {
-  const { blogPosts, totalBlogPosts } = await getBlogPosts(1, 4);
+export default async function Home({
+  searchParams,
+}: {
+  searchParams: Promise<{ page?: string }>;
+}) {
+  const { page } = await searchParams;
+  const parsed = Math.floor(Number(page));
+  const currentPage = parsed > 0 ? parsed : 1;
 
-  return (
-    <main>
-      <p>{totalBlogPosts} articles</p>
-      <ul>
-        {blogPosts.map((post) => (
-          <li key={post.id}>
-            {post.title} — {post.author.name} {post.author.surname}
-          </li>
-        ))}
-      </ul>
-    </main>
-  );
+  return <ArticleCardsListing page={currentPage} />;
 }
