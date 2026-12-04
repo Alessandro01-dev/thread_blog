@@ -4,9 +4,14 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { LogIn } from "lucide-react";
 import Logo from "./Logo";
+import ProfileCard from "./ProfileCard";
 import { useScrollDown } from "@/hooks/useScrollDown";
 
-export default function CustomNavbar() {
+export default function CustomNavbar({
+  user,
+}: {
+  user: { name: string; image: string } | null;
+}) {
   const shrinked = useScrollDown();
   const pathname = usePathname();
   const isLoginPage = pathname === "/login";
@@ -25,22 +30,25 @@ export default function CustomNavbar() {
               </Link>
 
               <div className="d-flex justify-content-between align-items-center gap-2">
-                {!isLoginPage && (
-                  <Link
-                    href="/login"
-                    className="text-dark d-flex align-items-center gap-2 text-decoration-none"
-                  >
-                    <LogIn
-                      className={`login-icon-svg ${shrinked ? "shrinked-login-icon" : ""}`}
-                      strokeWidth={1.5}
-                    />
-                    <span
-                      className={`small login-text ${shrinked ? "shrinked-login-text" : ""}`}
+                {!isLoginPage &&
+                  (user ? (
+                    <ProfileCard user={user} shrinked={shrinked} />
+                  ) : (
+                    <Link
+                      href="/login"
+                      className="text-dark d-flex align-items-center gap-2 text-decoration-none"
                     >
-                      Sign In
-                    </span>
-                  </Link>
-                )}
+                      <LogIn
+                        className={`login-icon-svg ${shrinked ? "shrinked-login-icon" : ""}`}
+                        strokeWidth={1.5}
+                      />
+                      <span
+                        className={`small login-text ${shrinked ? "shrinked-login-text" : ""}`}
+                      >
+                        Sign In
+                      </span>
+                    </Link>
+                  ))}
               </div>
             </div>
           </div>

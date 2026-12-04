@@ -3,6 +3,7 @@ import { Ubuntu } from "next/font/google";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "./globals.css";
 import MainLayout from "@/components/MainLayout";
+import ToasterProvider from "@/components/ToasterProvider";
 
 const ubuntu = Ubuntu({
   subsets: ["latin"],
@@ -22,6 +23,7 @@ export default function RootLayout({
     <html lang="en" data-scroll-behavior="smooth">
       <body className={ubuntu.className}>
         <MainLayout>{children}</MainLayout>
+        <ToasterProvider />
       </body>
     </html>
   );

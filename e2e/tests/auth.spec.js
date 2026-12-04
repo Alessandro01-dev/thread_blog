@@ -9,7 +9,7 @@ test("guest is redirected from protected page to login", async ({ page }) => {
 test("wrong credentials show an error", async ({ page }) => {
   await page.goto("/login");
   await logIn(page, "nobody@example.com", "wrong-password");
-  await expect(page.getByRole("alert")).toBeVisible();
+  await expect(page.locator(".alert-danger")).toBeVisible();
 });
 
 test("user can sign up, log in and reach protected page", async ({ page }) => {
