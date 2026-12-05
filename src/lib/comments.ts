@@ -24,7 +24,7 @@ export async function getBlogPostComments(
 
   const [docs, totalComments] = await Promise.all([
     Comment.find(filter)
-      .sort({ createdAt: 1, _id: 1 })
+      .sort({ createdAt: -1, _id: -1 })
       .skip(skip)
       .limit(limit)
       .populate("author", "name surname avatar")
