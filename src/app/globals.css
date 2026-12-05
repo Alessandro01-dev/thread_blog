@@ -1,6 +1,31 @@
 :root {
   --app-accent: #385a64;
   --app-accent-rgb: 56, 90, 100;
+  --app-surface: #ffffff;
+  --app-surface-muted: #f8f9fa;
+  --app-surface-muted-active: #e9ecef;
+  --app-border: #cecece;
+  --app-border-soft: #e5e5e5;
+  --app-border-strong: #cccccc;
+  --app-hover-overlay: rgba(0, 0, 0, 0.04);
+  --app-navbar-shadow: gray;
+  --app-toggle-track: #cccccc;
+  --app-toggle-text: rgb(120, 120, 120);
+}
+
+[data-bs-theme="dark"] {
+  --app-accent: #5b8794;
+  --app-accent-rgb: 91, 135, 148;
+  --app-surface: #212529;
+  --app-surface-muted: #2b3035;
+  --app-surface-muted-active: #343a40;
+  --app-border: #495057;
+  --app-border-soft: #343a40;
+  --app-border-strong: #6c757d;
+  --app-hover-overlay: rgba(255, 255, 255, 0.08);
+  --app-navbar-shadow: #000000;
+  --app-toggle-track: #495057;
+  --app-toggle-text: #adb5bd;
 }
 
 .main-container {
@@ -9,13 +34,13 @@
 
 /* navbar */
 .navbar-main-container {
-  box-shadow: 0 4px 2px -2px gray;
+  box-shadow: 0 4px 2px -2px var(--app-navbar-shadow);
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   z-index: 10;
-  background-color: white;
+  background-color: var(--app-surface);
 }
 
 .navbar-logo-container svg {
@@ -52,8 +77,8 @@
 
 /* footer */
 .footer-main-container {
-  background-color: white;
-  border-top: 1px solid #e5e5e5;
+  background-color: var(--app-surface);
+  border-top: 1px solid var(--app-border-soft);
 }
 
 .footer-logo-container svg {
@@ -145,7 +170,7 @@
 }
 
 .comment-area-container div:first-of-type div:hover p {
-  color: black !important;
+  color: var(--bs-emphasis-color) !important;
   text-decoration: underline;
 }
 
@@ -158,7 +183,7 @@
   gap: 10px;
   margin-top: 8px;
   padding: 14px 0;
-  border-bottom: 1px solid #cecece;
+  border-bottom: 1px solid var(--app-border);
 }
 
 .single-comment-main-container p:first-of-type {
@@ -229,8 +254,8 @@ textarea {
   left: 0;
   right: 0;
   bottom: 0;
-  background-color: #ccc;
-  color: rgb(120, 120, 120);
+  background-color: var(--app-toggle-track);
+  color: var(--app-toggle-text);
   transition: 0.6s;
   display: flex;
   justify-content: space-between;
@@ -246,18 +271,18 @@ textarea {
   content: "Log in";
   height: 40px;
   width: 46%;
-  background-color: white;
-  color: black;
+  background-color: var(--app-surface);
+  color: var(--bs-body-color);
   font-weight: bold;
   transition: 0.6s;
 }
 
 input:checked + .slider {
-  background-color: #ccc;
+  background-color: var(--app-toggle-track);
 }
 
 input:focus + .slider {
-  box-shadow: 0 0 1px #ccc;
+  box-shadow: 0 0 1px var(--app-toggle-track);
 }
 
 input:checked + .slider:before {
@@ -266,7 +291,7 @@ input:checked + .slider:before {
 }
 
 .slider-text {
-  color: rgb(120, 120, 120);
+  color: var(--app-toggle-text);
   text-align: end;
 }
 
@@ -292,7 +317,7 @@ input:checked + .slider:before {
 }
 
 .profile-card-container:hover {
-  background-color: rgba(0, 0, 0, 0.04);
+  background-color: var(--app-hover-overlay);
 }
 
 .profile-fullname {
@@ -338,8 +363,8 @@ input:checked + .slider:before {
   flex-direction: column;
   gap: 14px;
   padding: 24px 0;
-  border-bottom: 1px solid #cecece;
-  border-top: 1px solid #cecece;
+  border-bottom: 1px solid var(--app-border);
+  border-top: 1px solid var(--app-border);
 }
 
 .add-comment-author-profile-container {
@@ -360,18 +385,18 @@ input:checked + .slider:before {
 
 /* new article form */
 .dropzone-container {
-  border: 2px dashed #ccc;
+  border: 2px dashed var(--app-border-strong);
   border-radius: 8px;
   padding: 40px;
   text-align: center;
   cursor: pointer;
-  background-color: #f8f9fa;
+  background-color: var(--app-surface-muted);
   transition: all 0.3s ease;
 }
 
 .dropzone-container.active {
-  border-color: #000;
-  background-color: #e9ecef;
+  border-color: var(--bs-emphasis-color);
+  background-color: var(--app-surface-muted-active);
 }
 
 .quill-editor-wrapper .ql-container {
@@ -392,4 +417,34 @@ input:checked + .slider:before {
 .react-select__control--is-focused {
   border-color: var(--app-accent) !important;
   box-shadow: 0 0 0 1px var(--app-accent) !important;
+}
+
+/* dropdown (profile menu) */
+.dropdown-menu {
+  --bs-dropdown-link-active-bg: var(--app-accent);
+  --bs-dropdown-link-active-color: #fff;
+}
+
+/* react-select */
+.react-select__control {
+  background-color: var(--bs-body-bg) !important;
+}
+
+.react-select__menu {
+  background-color: var(--bs-body-bg) !important;
+  color: var(--bs-body-color);
+}
+
+.react-select__single-value,
+.react-select__input-container {
+  color: var(--bs-body-color) !important;
+}
+
+.react-select__option--is-focused {
+  background-color: rgba(var(--app-accent-rgb), 0.15) !important;
+}
+
+.react-select__option--is-selected {
+  background-color: var(--app-accent) !important;
+  color: #fff !important;
 }
