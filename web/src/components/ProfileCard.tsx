@@ -1,0 +1,72 @@
+"use client";
+
+import { useTransition } from "react";
+import Link from "next/link";
+import { Dropdown } from "react-bootstrap";
+import { Edit, LogOut } from "lucide-react";
+import { logoutAction } from "@/app/actions/auth";
+
+export default function ProfileCard({
+  user,
+  shrinked,
+}: {
+  user: { name: string; image: string };
+  shrinked: boolean;
+}) {
+  const [isPending, startTransition] = useTransition();
+
+  return (
+    <Dropdown align="end">
+      <Dropdown.Toggle
+        as="div"
+        id="profile-dropdown"
+        className="profile-card-container"
+      >
+        <p
+          className={`${shrinked ? "profile-shrinked-fullname" : "profile-fullname"} m-0 px-2 py-1`}
+        >
+          {user.name}
+        </p>
+        <div
+          className={
+            shrinked
+              ? "profile-avatar-shrinked-container"
+              : "profile-avatar-container"
+          }
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            className="w-100 object-fit-cover"
+            src={user.image}
+            alt="logged user profile picture"
+          />
+        </div>
+      </Dropdown.Toggle>
+
+      <Dropdown.Menu>
+        <Dropdown.Item
+          as={Link}
+          href="/newArticlePage"
+          className="d-flex align-items-center gap-2"
+        >
+          <Edit size={16} />
+          Post Article
+        </Dropdown.Item>
+        <Dropdown.Divider />
+        <Dropdown.Item
+          as="button"
+          className="d-flex align-items-center gap-2"
+          disabled={isPending}
+          onClick={() =>
+            startTransition(async () => {
+              await logoutAction();
+            })
+          }
+        >
+          <LogOut size={16} />
+          Log out
+        </Dropdown.Item>
+      </Dropdown.Menu>
+    </Dropdown>
+  );
+}

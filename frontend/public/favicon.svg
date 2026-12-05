@@ -1,9 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 100 100">
-  <!-- Sfondo Circolare Bianco -->
-  <circle cx="50" cy="50" r="48" fill="white" />
-  
-  <!-- La "T" rimpicciolita al 18% e ricentrata -->
-  <g transform="translate(-1, 160) scale(0.18, -0.18)" fill="black">
-    <path d="M140 755 c0 -12 14 -15 65 -15 l65 0 0 -160 c0 -153 1 -160 20 -160 19 0 20 7 20 160 l0 160 65 0 c51 0 65 3 65 15 0 13 -23 15 -150 15 -127 0 -150 -2 -150 -15z" />
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180" fill="none">
+  <defs>
+    <linearGradient id="t-stem-fade" x1="90" y1="54" x2="90" y2="146" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1" />
+      <stop offset="55%" stop-color="#FFFFFF" stop-opacity="1" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="t-bar-fade" x1="50" y1="54" x2="138" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1" />
+      <stop offset="75%" stop-color="#FFFFFF" stop-opacity="1" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.2" />
+    </linearGradient>
+  </defs>
+  <circle cx="90" cy="90" r="90" fill="#000000" />
+  <rect x="52" y="54" width="76" height="14" fill="url(#t-bar-fade)" />
+  <rect x="83" y="54" width="14" height="88" fill="url(#t-stem-fade)" />
 </svg>
