@@ -11,6 +11,8 @@ export type CommentItem = {
   author: { id: string; name: string; surname: string; avatar: string };
 };
 
+export type CurrentUser = { id: string; name: string; image: string };
+
 export async function getBlogPostComments(
   blogPostId: string,
   skip: number,

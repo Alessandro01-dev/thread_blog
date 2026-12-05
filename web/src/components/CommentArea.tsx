@@ -2,19 +2,25 @@
 
 import { useState } from "react";
 import { BookmarkPlus, MessageCircle, Share, ThumbsUp } from "lucide-react";
+import toast from "react-hot-toast";
+import { deleteCommentAction } from "@/app/actions/comments";
 import { useWindowSize } from "@/hooks/useWindowSize";
-import type { CommentItem } from "@/lib/comments";
+import type { CommentItem, CurrentUser } from "@/lib/comments";
 import CommentsPanel from "./CommentsPanel";
 
 type Props = {
   blogPostId: string;
+  currentUser: CurrentUser | null;
   initialComments: CommentItem[];
   initialTotal: number;
   pageSize: number;
 };
 
+type CommentsResponse = { comments: CommentItem[]; totalComments: number };
+
 export default function CommentArea({
   blogPostId,
+  currentUser,
   initialComments,
   initialTotal,
   pageSize,
@@ -28,19 +34,19 @@ export default function CommentArea({
 
   const isDesktop = size === null || size > 576;
 
+  const fetchComments = async (skip: number, limit: number) => {
+    const response = await fetch(
+      `/api/blogPosts/${blogPostId}/comments?skip=${skip}&limit=${limit}`,
+    );
+    if (!response.ok) throw new Error("Unable to load comments");
+    return (await response.json()) as CommentsResponse;
+  };
+
   const loadMore = async () => {
     setIsLoading(true);
     setError(null);
     try {
-      const response = await fetch(
-        `/api/blogPosts/${blogPostId}/comments?skip=${comments.length}&limit=${pageSize}`,
-      );
-      if (!response.ok) throw new Error("Unable to load comments");
-
-      const data = (await response.json()) as {
-        comments: CommentItem[];
-        totalComments: number;
-      };
+      const data = await fetchComments(comments.length, pageSize);
       setComments((prev) => [...prev, ...data.comments]);
       setTotalComments(data.totalComments);
     } catch (err) {
@@ -48,6 +54,27 @@ export default function CommentArea({
     } finally {
       setIsLoading(false);
     }
+  };
+
+  const refresh = async () => {
+    try {
+      const data = await fetchComments(0, Math.max(pageSize, comments.length));
+      setComments(data.comments);
+      setTotalComments(data.totalComments);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Unable to load comments");
+    }
+  };
+
+  const handleDelete = async (commentId: string) => {
+    if (!window.confirm("Do you want to delete this comment?")) return;
+    const result = await deleteCommentAction({ blogPostId, commentId });
+    if (result.error) {
+      toast.error(result.error);
+      return;
+    }
+    toast.success("Comment deleted");
+    await refresh();
   };
 
   return (
@@ -76,11 +103,15 @@ export default function CommentArea({
         show={show}
         onHide={() => setShow(false)}
         isDesktop={isDesktop}
+        blogPostId={blogPostId}
+        currentUser={currentUser}
         comments={comments}
         totalComments={totalComments}
         isLoading={isLoading}
         error={error}
         onLoadMore={loadMore}
+        onCommentsChanged={refresh}
+        onDeleteComment={handleDelete}
       />
     </>
   );

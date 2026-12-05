@@ -1,38 +1,48 @@
 "use client";
 
-import Link from "next/link";
 import { Alert, Button, Modal, Offcanvas, Spinner } from "react-bootstrap";
-import type { CommentItem } from "@/lib/comments";
+import type { CommentItem, CurrentUser } from "@/lib/comments";
+import AddComment from "./AddComment";
 import SingleComment from "./SingleComment";
 
 type Props = {
   show: boolean;
   onHide: () => void;
   isDesktop: boolean;
+  blogPostId: string;
+  currentUser: CurrentUser | null;
   comments: CommentItem[];
   totalComments: number;
   isLoading: boolean;
   error: string | null;
   onLoadMore: () => void;
+  onCommentsChanged: () => Promise<void>;
+  onDeleteComment: (commentId: string) => void;
 };
 
 export default function CommentsPanel({
   show,
   onHide,
   isDesktop,
+  blogPostId,
+  currentUser,
   comments,
   totalComments,
   isLoading,
   error,
   onLoadMore,
+  onCommentsChanged,
+  onDeleteComment,
 }: Props) {
   const title = `Comments (${totalComments})`;
 
   const body = (
     <>
-      <Alert variant="info" className="text-center small">
-        Please <Link href="/login">Login</Link> to leave a comment.
-      </Alert>
+      <AddComment
+        blogPostId={blogPostId}
+        currentUser={currentUser}
+        onCreated={onCommentsChanged}
+      />
 
       {comments.length === 0 && !isLoading && (
         <Alert className="text-center mt-3" variant="warning">
@@ -41,7 +51,12 @@ export default function CommentsPanel({
       )}
 
       {comments.map((comment) => (
-        <SingleComment key={comment.id} comment={comment} />
+        <SingleComment
+          key={comment.id}
+          comment={comment}
+          isOwner={!!currentUser && comment.author.id === currentUser.id}
+          onDelete={onDeleteComment}
+        />
       ))}
 
       {isLoading && <Spinner className="d-block mx-auto mt-3" />}

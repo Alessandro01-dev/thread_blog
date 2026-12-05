@@ -1,5 +1,6 @@
+import { auth } from "@/auth";
 import type { BlogPostDetails } from "@/lib/blogPosts";
-import { getBlogPostComments } from "@/lib/comments";
+import { getBlogPostComments, type CurrentUser } from "@/lib/comments";
 import { sanitizeArticleHtml } from "@/lib/sanitize";
 import DetailsArticleInfoCard from "./DetailsArticleInfoCard";
 import CommentArea from "./CommentArea";
@@ -11,7 +12,18 @@ export default async function DetailsArticle({
 }: {
   post: BlogPostDetails;
 }) {
-  const initial = await getBlogPostComments(post.id, 0, COMMENTS_PAGE_SIZE);
+  const [initial, session] = await Promise.all([
+    getBlogPostComments(post.id, 0, COMMENTS_PAGE_SIZE),
+    auth(),
+  ]);
+
+  const currentUser: CurrentUser | null = session?.user
+    ? {
+        id: session.user.id,
+        name: session.user.name ?? "",
+        image: session.user.image ?? "",
+      }
+    : null;
 
   return (
     <div className="container py-5 text-center">
@@ -27,6 +39,7 @@ export default async function DetailsArticle({
           <DetailsArticleInfoCard post={post} />
           <CommentArea
             blogPostId={post.id}
+            currentUser={currentUser}
             initialComments={initial.comments}
             initialTotal={initial.totalComments}
             pageSize={COMMENTS_PAGE_SIZE}

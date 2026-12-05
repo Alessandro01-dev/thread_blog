@@ -26,19 +26,17 @@ test("logged user comments an article", async ({ page }) => {
 
   await page.locator(".comment-area-container p").click();
   await expect(page.getByText("Comments (10)")).toBeVisible();
-  await page.waitForLoadState("networkidle");
+  await expect(
+    page.locator(".single-comment-main-container").first(),
+  ).toBeVisible();
+
+  await expect(page.locator(".offcanvas.show")).toBeVisible();
 
   const textarea = page.getByLabel("What are your thoughts?");
   await textarea.fill("Comment written by Playwright.");
   await expect(textarea).toHaveValue("Comment written by Playwright.");
 
-  const [response] = await Promise.all([
-    page.waitForResponse(
-      (r) => r.url().includes("/comments") && r.request().method() === "POST",
-    ),
-    page.getByRole("button", { name: "Send" }).click(),
-  ]);
-  expect(response.status()).toBe(201);
+  await page.getByRole("button", { name: "Send" }).click();
 
   await expect(page.getByText("Comments (11)")).toBeVisible();
 });
