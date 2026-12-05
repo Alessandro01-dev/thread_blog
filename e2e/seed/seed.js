@@ -1,12 +1,10 @@
-const mongoose = require('mongoose');
-require('dotenv').config();
-const Author = require('./modules/author/author.schema');
-const BlogPost = require('./modules/blogPost/blogPost.schema');
-const Comment = require('./modules/comment/comment.schema');
+const mongoose = require("mongoose");
+const bcrypt = require("bcryptjs");
+const { Author, BlogPost, Comment } = require("./models");
 
-const authorsData = require('./authorsData');
-const blogPostsData = require('./blogPostData');
-const commentsData = require('./commentsData');
+const authorsData = require("./authorsData");
+const blogPostsData = require("./blogPostData");
+const commentsData = require("./commentsData");
 
 const seedDB = async () => {
   try {
@@ -17,12 +15,22 @@ const seedDB = async () => {
     await Comment.deleteMany({});
     console.log("Database cleared! 🧹");
 
-    const createdAuthors = await Author.create(authorsData);
+    const authorsWithHashedPasswords = await Promise.all(
+      authorsData.map(async (author) => ({
+        ...author,
+        password: author.password
+          ? await bcrypt.hash(author.password, 10)
+          : author.password,
+      })),
+    );
+
+    const createdAuthors = await Author.create(authorsWithHashedPasswords);
     console.log(`- Created ${createdAuthors.length} authors`);
 
-    const postsWithAuthors = blogPostsData.map(post => ({
+    const postsWithAuthors = blogPostsData.map((post) => ({
       ...post,
-      author: createdAuthors[Math.floor(Math.random() * createdAuthors.length)]._id
+      author:
+        createdAuthors[Math.floor(Math.random() * createdAuthors.length)]._id,
     }));
     const createdPosts = await BlogPost.create(postsWithAuthors);
     console.log(`- Created ${createdPosts.length} blog posts`);
@@ -32,12 +40,14 @@ const seedDB = async () => {
       const startIndex = index * 10;
       const postCommentsBlock = commentsData.slice(startIndex, startIndex + 10);
 
-      postCommentsBlock.forEach(commentObj => {
+      postCommentsBlock.forEach((commentObj) => {
         finalComments.push({
           content: commentObj.content,
           rating: commentObj.rating,
           blogPost: post._id,
-          author: createdAuthors[Math.floor(Math.random() * createdAuthors.length)]._id
+          author:
+            createdAuthors[Math.floor(Math.random() * createdAuthors.length)]
+              ._id,
         });
       });
     });
@@ -47,17 +57,18 @@ const seedDB = async () => {
 
     for (const post of createdPosts) {
       const postCommentsIds = createdComments
-        .filter(c => c.blogPost.equals(post._id))
-        .map(c => c._id);
-      
-      await BlogPost.findByIdAndUpdate(post._id, { $set: { comments: postCommentsIds } });
+        .filter((c) => c.blogPost.equals(post._id))
+        .map((c) => c._id);
+
+      await BlogPost.findByIdAndUpdate(post._id, {
+        $set: { comments: postCommentsIds },
+      });
     }
     console.log("- Updated blog posts with comment references");
 
     console.log("Database Seeded Successfully! 🌱");
-    mongoose.connection.close();
+    await mongoose.connection.close();
     process.exit(0);
-
   } catch (err) {
     console.error("Error during seeding:", err);
     process.exit(1);
