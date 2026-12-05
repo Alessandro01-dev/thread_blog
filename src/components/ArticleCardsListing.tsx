@@ -17,7 +17,7 @@ export default async function ArticleCardsListing({ page }: { page: number }) {
     <div className="container py-5">
       {blogPosts.length > 0 ? (
         <>
-          <p className="text-secondary small">
+          <p className="text-body-secondary small">
             {`page ${page} of ${totalPages} (${first} - ${last} articles of ${totalBlogPosts} total results)`}
           </p>
           <div className="row g-3">

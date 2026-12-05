@@ -90,7 +90,7 @@ export default function CommentArea({
             onKeyDown={(e) => e.key === "Enter" && setShow(true)}
           >
             <MessageCircle size={22} strokeWidth={1.5} />
-            <p className="small m-0 text-secondary">{totalComments}</p>
+            <p className="small m-0 text-body-secondary">{totalComments}</p>
           </div>
         </div>
         <div className="d-flex align-items-center justify-content-between gap-3">

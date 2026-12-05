@@ -42,11 +42,11 @@ export default function DetailsArticleInfoCard({
         </p>
       </div>
       <div className="d-flex justify-content-between align-items-center">
-        <p className="m-0 small text-secondary">
+        <p className="m-0 small text-body-secondary">
           {post.readTime.value} {unit} read
         </p>
-        <Dot size={18} className="text-secondary" />
-        <p className="m-0 small text-secondary">{formatDate(post.createdAt)}</p>
+        <Dot size={18} className="text-body-secondary" />
+        <p className="m-0 small text-body-secondary">{formatDate(post.createdAt)}</p>
       </div>
     </div>
   );

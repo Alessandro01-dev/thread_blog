@@ -83,9 +83,9 @@ export default function LoginForm() {
 
       <div className="text-center mt-3">
         <div className="d-flex align-items-center mb-2">
-          <hr className="flex-grow-1 text-muted" />
-          <span className="mx-2 small text-muted">OR</span>
-          <hr className="flex-grow-1 text-muted" />
+          <hr className="flex-grow-1 text-body-secondary" />
+          <span className="mx-2 small text-body-secondary">OR</span>
+          <hr className="flex-grow-1 text-body-secondary" />
         </div>
 
         <button

@@ -86,6 +86,13 @@
   object-fit: cover;
 }
 
+.footer-logo-container,
+.footer-logo-container:hover,
+.footer-logo-container a,
+.footer-logo-container a:hover {
+  color: var(--bs-emphasis-color);
+}
+
 .footer-link {
   transition: opacity 0.2s ease-in-out;
 }
@@ -447,4 +454,64 @@ input:checked + .slider:before {
 .react-select__option--is-selected {
   background-color: var(--app-accent) !important;
   color: #fff !important;
+}
+
+/* dark theme: buttons */
+[data-bs-theme="dark"] .btn-dark {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--app-accent);
+  --bs-btn-border-color: var(--app-accent);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #4a7280;
+  --bs-btn-hover-border-color: #4a7280;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #416672;
+  --bs-btn-active-border-color: #416672;
+  --bs-btn-disabled-color: #fff;
+  --bs-btn-disabled-bg: var(--app-accent);
+  --bs-btn-disabled-border-color: var(--app-accent);
+}
+
+[data-bs-theme="dark"] .btn-outline-dark {
+  --bs-btn-color: var(--bs-body-color);
+  --bs-btn-border-color: var(--app-border-strong);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--app-accent);
+  --bs-btn-hover-border-color: var(--app-accent);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--app-accent);
+  --bs-btn-active-border-color: var(--app-accent);
+}
+
+/* dark theme: rich-text editor */
+[data-bs-theme="dark"] .ql-toolbar.ql-snow,
+[data-bs-theme="dark"] .ql-container.ql-snow {
+  border-color: var(--app-border);
+}
+
+[data-bs-theme="dark"] .ql-editor {
+  color: var(--bs-body-color);
+}
+
+[data-bs-theme="dark"] .ql-editor.ql-blank::before {
+  color: var(--app-toggle-text);
+}
+
+[data-bs-theme="dark"] .ql-snow .ql-stroke {
+  stroke: var(--bs-body-color);
+}
+
+[data-bs-theme="dark"] .ql-snow .ql-fill {
+  fill: var(--bs-body-color);
+}
+
+[data-bs-theme="dark"] .ql-snow .ql-picker {
+  color: var(--bs-body-color);
+}
+
+[data-bs-theme="dark"] .ql-snow .ql-picker-options,
+[data-bs-theme="dark"] .ql-snow .ql-tooltip {
+  background-color: var(--app-surface-muted);
+  border-color: var(--app-border);
+  color: var(--bs-body-color);
 }
