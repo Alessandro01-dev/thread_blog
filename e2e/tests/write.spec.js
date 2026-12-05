@@ -22,7 +22,7 @@ test("logged user creates an article", async ({ page }) => {
 
 test("logged user comments an article", async ({ page }) => {
   await signUpAndLogIn(page);
-  await page.locator('a[href^="/detailsArticlePage/"]').first().click();
+  await page.locator('a[href^="/detailsArticlePage/"]').nth(1).click();
 
   await page.locator(".comment-area-container p").click();
   await expect(page.getByText("Comments (10)")).toBeVisible();
