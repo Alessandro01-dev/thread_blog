@@ -29,7 +29,7 @@ export default function SingleComment({
               {comment.author.name} {comment.author.surname}{" "}
               {isOwner && "(you)"}
             </p>
-            <p className="m-0 text-secondary small">
+            <p className="m-0 text-body-secondary small">
               {formatDistanceToNow(new Date(comment.createdAt))} ago
             </p>
           </div>

@@ -18,7 +18,7 @@ export default function StarRating({
           key={n}
           size={size}
           strokeWidth={1.5}
-          className={n <= value ? "text-warning" : "text-secondary opacity-50"}
+          className={n <= value ? "text-warning" : "text-body-secondary opacity-50"}
           fill={n <= value ? "currentColor" : "none"}
         />
       ))}

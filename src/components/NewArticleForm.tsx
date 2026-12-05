@@ -123,7 +123,7 @@ export default function NewArticleForm() {
                 <div className="d-flex gap-2">
                   <button
                     type="button"
-                    className={`btn btn-link p-0 ${coverMode === "file" ? "text-decoration-underline text-dark" : "text-secondary"}`}
+                    className={`btn btn-link p-0 ${coverMode === "file" ? "text-decoration-underline text-body" : "text-body-secondary"}`}
                     onClick={() => switchCoverMode("file")}
                   >
                     Upload
@@ -131,7 +131,7 @@ export default function NewArticleForm() {
                   <span>|</span>
                   <button
                     type="button"
-                    className={`btn btn-link p-0 ${coverMode === "url" ? "text-decoration-underline text-dark" : "text-secondary"}`}
+                    className={`btn btn-link p-0 ${coverMode === "url" ? "text-decoration-underline text-body" : "text-body-secondary"}`}
                     onClick={() => switchCoverMode("url")}
                   >
                     URL

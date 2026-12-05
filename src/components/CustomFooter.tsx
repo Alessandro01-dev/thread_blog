@@ -17,23 +17,23 @@ export default function CustomFooter() {
               <div className="d-flex align-items-center gap-4 small">
                 <Link
                   href="/"
-                  className="text-dark text-decoration-none footer-link"
+                  className="text-body text-decoration-none footer-link"
                 >
                   Home
                 </Link>
                 <Link
                   href="/login"
-                  className="text-dark text-decoration-none footer-link"
+                  className="text-body text-decoration-none footer-link"
                 >
                   Sign In
                 </Link>
               </div>
             </div>
 
-            <hr className="my-3 text-secondary opacity-25" />
+            <hr className="my-3 text-body-secondary opacity-25" />
 
             <div className="text-center text-sm-start">
-              <p className="text-secondary small mb-0">
+              <p className="text-body-secondary small mb-0">
                 © {currentYear} Thread Blog. All rights reserved.
               </p>
             </div>

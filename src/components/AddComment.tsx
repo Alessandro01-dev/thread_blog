@@ -67,7 +67,7 @@ export default function AddComment({
 
       <form className="d-flex flex-column" onSubmit={handleSubmit}>
         <div className="mb-2">
-          <p className="m-0 small text-secondary">Your rating:</p>
+          <p className="m-0 small text-body-secondary">Your rating:</p>
           <StarRatingInput value={rating} onChange={setRating} />
         </div>
 
