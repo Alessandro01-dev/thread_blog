@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "seed:dev": "node --env-file=.env.local e2e/seed/seed.js",
+    "seed:prod": "node --env-file=.env.prod e2e/seed/seed.js"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",

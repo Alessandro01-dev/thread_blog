@@ -1,3 +1,4 @@
+const readline = require("node:readline/promises");
 const mongoose = require("mongoose");
 const bcrypt = require("bcryptjs");
 const { Author, BlogPost, Comment } = require("./models");
@@ -6,8 +7,49 @@ const authorsData = require("./authorsData");
 const blogPostsData = require("./blogPostData");
 const commentsData = require("./commentsData");
 
+const ALLOWED_DATABASES = [
+  "thread_blog",
+  "thread_blog_dev",
+  "thread_blog_test",
+];
+const PRODUCTION_DATABASE = "thread_blog";
+
+const getDatabaseName = (url) => {
+  try {
+    return new URL(url).pathname.replace(/^\//, "");
+  } catch {
+    return "";
+  }
+};
+
+const confirmIfProduction = async (dbName) => {
+  if (dbName !== PRODUCTION_DATABASE) return;
+
+  const rl = readline.createInterface({
+    input: process.stdin,
+    output: process.stdout,
+  });
+  const answer = await rl.question(
+    `This will ERASE and reseed the PRODUCTION database "${dbName}". Type its name to continue: `,
+  );
+  rl.close();
+
+  if (answer.trim() !== dbName) {
+    throw new Error("Confirmation failed: nothing was changed.");
+  }
+};
+
 const seedDB = async () => {
   try {
+    const dbName = getDatabaseName(process.env.DB_URL ?? "");
+    if (!ALLOWED_DATABASES.includes(dbName)) {
+      throw new Error(
+        `Refusing to seed database "${dbName}". Allowed: ${ALLOWED_DATABASES.join(", ")}.`,
+      );
+    }
+    console.log(`Target database: ${dbName}`);
+    await confirmIfProduction(dbName);
+
     await mongoose.connect(process.env.DB_URL);
 
     await Author.deleteMany({});
