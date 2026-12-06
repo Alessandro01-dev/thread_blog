@@ -7,7 +7,7 @@ const uniqueEmail = () =>
 
 async function signUp(page, email) {
   await page.goto("/login");
-  await page.getByRole("checkbox").check({ force: true });
+  await page.getByRole("tab", { name: "Sign up" }).click();
   await page.getByPlaceholder("Name", { exact: true }).fill("Test");
   await page.getByPlaceholder("Surname").fill("User");
   await page.getByPlaceholder("Email").fill(email);
