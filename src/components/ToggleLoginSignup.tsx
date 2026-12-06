@@ -1,19 +1,35 @@
 export default function ToggleLoginSignup({
-  onToggle,
   isLogin,
+  onSelect,
 }: {
-  onToggle: () => void;
   isLogin: boolean;
+  onSelect: (isLogin: boolean) => void;
 }) {
   return (
-    <div className="toggle-container">
-      <label className="switch">
-        <input type="checkbox" checked={!isLogin} onChange={onToggle} />
-        <span className="slider round d-flex justify-content-between align-items-center">
-          Log in
-          <span className="slider-text text-end">Sign up</span>
-        </span>
-      </label>
+    <div
+      className="auth-toggle"
+      role="tablist"
+      aria-label="Log in or sign up"
+      data-mode={isLogin ? "login" : "signup"}
+    >
+      <button
+        type="button"
+        role="tab"
+        aria-selected={isLogin}
+        className="auth-toggle-option"
+        onClick={() => onSelect(true)}
+      >
+        Log in
+      </button>
+      <button
+        type="button"
+        role="tab"
+        aria-selected={!isLogin}
+        className="auth-toggle-option"
+        onClick={() => onSelect(false)}
+      >
+        Sign up
+      </button>
     </div>
   );
 }
