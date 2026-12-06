@@ -7,14 +7,13 @@ import { connectToDatabase } from "@/lib/mongodb";
 import { sanitizeArticleHtml } from "@/lib/sanitize";
 import { Author } from "@/models/Author";
 import { BlogPost } from "@/models/BlogPost";
+import { calculateReadTime } from "@/lib/readingTime";
 
 export type BlogPostActionResult = {
   error?: string;
   success?: boolean;
   id?: string;
 };
-
-const READ_TIME_UNITS = ["seconds", "minutes", "hours"];
 
 function isHttpUrl(value: string) {
   try {
@@ -29,16 +28,13 @@ export async function createBlogPostAction(data: {
   title: string;
   cover: string;
   category: string;
-  readTimeValue: number;
-  readTimeUnit: string;
   content: string;
 }): Promise<BlogPostActionResult> {
   const session = await auth();
   if (!session?.user?.id)
     return { error: "You must be logged in to post an article" };
 
-  const { title, cover, category, readTimeValue, readTimeUnit, content } =
-    data ?? {};
+  const { title, cover, category, content } = data ?? {};
 
   if (typeof title !== "string" || !title.trim() || title.length > 200) {
     return { error: "Please enter a title (max 200 characters)" };
@@ -49,14 +45,7 @@ export async function createBlogPostAction(data: {
   if (typeof category !== "string" || !CATEGORY_VALUES.has(category)) {
     return { error: "Please select a valid category" };
   }
-  if (
-    !Number.isInteger(readTimeValue) ||
-    readTimeValue < 1 ||
-    readTimeValue > 999 ||
-    !READ_TIME_UNITS.includes(readTimeUnit)
-  ) {
-    return { error: "Please enter a valid read time" };
-  }
+
   if (typeof content !== "string" || content.length > 100_000) {
     return { error: "Please write the article content" };
   }
@@ -73,7 +62,7 @@ export async function createBlogPostAction(data: {
     title: title.trim(),
     cover,
     category,
-    readTime: { value: readTimeValue, unit: readTimeUnit },
+    readTime: calculateReadTime(cleanContent),
     content: cleanContent,
     author: new Types.ObjectId(session.user.id),
   });

@@ -25,8 +25,6 @@ export default function NewArticleForm() {
   const [coverUrl, setCoverUrl] = useState("");
   const [file, setFile] = useState<File | null>(null);
   const [category, setCategory] = useState("");
-  const [readTimeValue, setReadTimeValue] = useState("");
-  const [readTimeUnit, setReadTimeUnit] = useState("minutes");
   const [content, setContent] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [isUploading, setIsUploading] = useState(false);
@@ -81,8 +79,6 @@ export default function NewArticleForm() {
         title,
         cover,
         category,
-        readTimeValue: Number(readTimeValue),
-        readTimeUnit,
         content,
       });
 
@@ -180,36 +176,6 @@ export default function NewArticleForm() {
                 placeholder="Select category..."
                 isClearable
               />
-            </div>
-
-            <div className="mb-3">
-              <label className="form-label" htmlFor="article-read-time">
-                Read Time
-              </label>
-              <div className="d-flex gap-2">
-                <input
-                  id="article-read-time"
-                  className="form-control w-25"
-                  type="number"
-                  name="readTimeValue"
-                  value={readTimeValue}
-                  onChange={(e) => setReadTimeValue(e.target.value)}
-                  min={1}
-                  max={999}
-                  required
-                />
-                <select
-                  className="form-select flex-grow-1"
-                  name="readTimeUnit"
-                  aria-label="Read time unit"
-                  value={readTimeUnit}
-                  onChange={(e) => setReadTimeUnit(e.target.value)}
-                >
-                  <option value="seconds">seconds</option>
-                  <option value="minutes">minutes</option>
-                  <option value="hours">hours</option>
-                </select>
-              </div>
             </div>
 
             <div className="mb-3">

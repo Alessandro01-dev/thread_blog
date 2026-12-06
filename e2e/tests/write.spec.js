@@ -12,7 +12,6 @@ test("logged user creates an article", async ({ page }) => {
     .fill("https://example.com/cover.jpg");
   await page.locator(".react-select__control").click();
   await page.getByRole("option").first().click();
-  await page.locator('input[name="readTimeValue"]').fill("5");
   await page.locator(".ql-editor").fill("Content written by Playwright.");
   await page.getByRole("button", { name: "Create Post" }).click();
 
