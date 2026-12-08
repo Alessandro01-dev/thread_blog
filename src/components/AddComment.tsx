@@ -7,6 +7,7 @@ import toast from "react-hot-toast";
 import { createCommentAction } from "@/app/actions/comments";
 import type { CurrentUser } from "@/lib/comments";
 import StarRatingInput from "./StarRatingInput";
+import Avatar from "./Avatar";
 
 export default function AddComment({
   blogPostId,
@@ -55,12 +56,7 @@ export default function AddComment({
     <div className="add-comment-main-container">
       <div className="add-comment-author-profile-container">
         <div className="add-comment-author-profile-picture-container">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            className="w-100 object-fit-cover d-block"
-            src={currentUser.image}
-            alt="profile"
-          />
+          <Avatar name={currentUser.name} src={currentUser.image} />
         </div>
         <p className="m-0">{currentUser.name}</p>
       </div>

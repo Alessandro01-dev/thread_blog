@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { BlogPostCard } from "@/lib/blogPosts";
+import Avatar from "./Avatar";
 
 export default function SingleArticleCard({ post }: { post: BlogPostCard }) {
   return (
@@ -16,11 +17,10 @@ export default function SingleArticleCard({ post }: { post: BlogPostCard }) {
         <div className="card-footer">
           <div className="d-flex align-items-center gap-3">
             <div className="article-author-avatar-container">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                className="w-100 object-fit-cover"
+              <Avatar
+                name={`${post.author.name} ${post.author.surname}`}
                 src={post.author.avatar}
-                alt="article author avatar"
+                size={40}
               />
             </div>
             <div className="d-flex flex-column">

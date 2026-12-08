@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Dropdown } from "react-bootstrap";
 import { Edit, LogOut } from "lucide-react";
 import { logoutAction } from "@/app/actions/auth";
+import Avatar from "./Avatar";
 
 export default function ProfileCard({
   user,
@@ -34,12 +35,7 @@ export default function ProfileCard({
               : "profile-avatar-container"
           }
         >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            className="w-100 object-fit-cover"
-            src={user.image}
-            alt="logged user profile picture"
-          />
+          <Avatar name={user.name} src={user.image} />
         </div>
       </Dropdown.Toggle>
 
