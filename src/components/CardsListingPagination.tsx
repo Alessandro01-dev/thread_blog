@@ -1,7 +1,15 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-const hrefFor = (n: number) => `/?page=${n}`;
+type Filters = { query: string; category: string };
+
+function buildHref(n: number, { query, category }: Filters) {
+  const params = new URLSearchParams();
+  if (query) params.set("q", query);
+  if (category) params.set("category", category);
+  params.set("page", String(n));
+  return `/?${params.toString()}`;
+}
 
 function PageItem({
   href,
@@ -36,10 +44,15 @@ function PageItem({
 export default function CardsListingPagination({
   page,
   totalPages,
+  query,
+  category,
 }: {
   page: number;
   totalPages: number;
+  query: string;
+  category: string;
 }) {
+  const hrefFor = (n: number) => buildHref(n, { query, category });
   const items: ReactNode[] = [];
 
   items.push(

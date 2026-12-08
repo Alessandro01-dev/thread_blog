@@ -37,3 +37,46 @@ test("comments panel lists comments and loads more", async ({ page }) => {
   await page.getByRole("button", { name: "Load more" }).click();
   await expect(comments).toHaveCount(4);
 });
+
+test("search by title filters the articles", async ({ page }) => {
+  await page.goto("/");
+  await page
+    .getByRole("searchbox", { name: "Search articles by title" })
+    .fill("neurotech");
+  await page.getByRole("button", { name: "Search" }).click();
+
+  await expect(page).toHaveURL(/q=neurotech/);
+  await expect(cards(page)).toHaveCount(1);
+  await expect(cards(page).first().locator(".card-title")).toContainText(
+    "Neurotech",
+  );
+  await expect(page.getByText(/of 1 total results/)).toBeVisible();
+});
+
+test("category filter narrows the list", async ({ page }) => {
+  await page.goto("/");
+  await page
+    .getByRole("combobox", { name: "Filter by category" })
+    .selectOption("Health");
+
+  await expect(page).toHaveURL(/category=Health/);
+  await expect(page.getByText(/page 1 of \d+/)).toBeVisible();
+  await expect(page.getByText(/of 50 total results/)).toHaveCount(0);
+});
+
+test("filters are kept when changing page", async ({ page }) => {
+  await page.goto("/?q=the");
+  await page.locator(".page-link", { hasText: /^2$/ }).click();
+
+  await expect(page).toHaveURL(/q=the&page=2/);
+  await expect(page.getByText(/page 2 of \d+/)).toBeVisible();
+});
+
+test("no results shows a message and clears the filters", async ({ page }) => {
+  await page.goto("/?q=zzzzzz");
+  await expect(page.getByText("No articles match your search.")).toBeVisible();
+
+  await page.getByRole("link", { name: "Clear filters" }).click();
+  await expect(page).toHaveURL("/");
+  await expect(cards(page)).toHaveCount(4);
+});

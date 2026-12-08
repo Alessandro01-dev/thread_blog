@@ -1,13 +1,28 @@
-import { getBlogPosts } from "@/lib/blogPosts";
+import Link from "next/link";
+import { getBlogCategories, getBlogPosts } from "@/lib/blogPosts";
+import ArticleFilters from "./ArticleFilters";
 import SingleArticleCard from "./SingleArticleCard";
 import CardsListingPagination from "./CardsListingPagination";
 
 const PAGE_SIZE = 4;
 
-export default async function ArticleCardsListing({ page }: { page: number }) {
+export default async function ArticleCardsListing({
+  page,
+  query,
+  category,
+}: {
+  page: number;
+  query: string;
+  category: string;
+}) {
+  const categories = await getBlogCategories();
+  const activeCategory = categories.includes(category) ? category : "";
+  const hasFilters = Boolean(query || activeCategory);
+
   const { blogPosts, totalBlogPosts, totalPages } = await getBlogPosts(
     page,
     PAGE_SIZE,
+    { query, category: activeCategory },
   );
 
   const first = (page - 1) * PAGE_SIZE + 1;
@@ -15,6 +30,13 @@ export default async function ArticleCardsListing({ page }: { page: number }) {
 
   return (
     <div className="container py-5">
+      <ArticleFilters
+        key={`${query}|${activeCategory}`}
+        query={query}
+        category={activeCategory}
+        categories={categories}
+      />
+
       {blogPosts.length > 0 ? (
         <>
           <p className="text-body-secondary small">
@@ -25,11 +47,22 @@ export default async function ArticleCardsListing({ page }: { page: number }) {
               <SingleArticleCard key={post.id} post={post} />
             ))}
           </div>
-          <CardsListingPagination page={page} totalPages={totalPages} />
+          <CardsListingPagination
+            page={page}
+            totalPages={totalPages}
+            query={query}
+            category={activeCategory}
+          />
         </>
       ) : (
         <div className="alert alert-info text-center my-4" role="alert">
-          No articles found. Check back later for new content!
+          {hasFilters ? (
+            <>
+              No articles match your search. <Link href="/">Clear filters</Link>
+            </>
+          ) : (
+            "No articles found. Check back later for new content!"
+          )}
         </div>
       )}
     </div>
