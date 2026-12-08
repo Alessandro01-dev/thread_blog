@@ -11,17 +11,38 @@ export type BlogPostCard = {
   author: { name: string; surname: string; avatar: string };
 };
 
-export async function getBlogPosts(page: number, pageSize: number) {
+export type BlogPostFilters = { query?: string; category?: string };
+
+function escapeRegExp(value: string) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+export async function getBlogCategories() {
+  await connectToDatabase();
+  const categories: string[] = await BlogPost.distinct("category");
+  return categories.sort((a, b) => a.localeCompare(b));
+}
+
+export async function getBlogPosts(
+  page: number,
+  pageSize: number,
+  { query, category }: BlogPostFilters = {},
+) {
   await connectToDatabase();
 
+  const filter = {
+    ...(query ? { title: { $regex: escapeRegExp(query), $options: "i" } } : {}),
+    ...(category ? { category } : {}),
+  };
+
   const [docs, totalBlogPosts] = await Promise.all([
-    BlogPost.find()
+    BlogPost.find(filter)
       .sort({ createdAt: -1, _id: -1 })
       .skip((page - 1) * pageSize)
       .limit(pageSize)
       .populate("author", "name surname avatar")
       .lean(),
-    BlogPost.countDocuments(),
+    BlogPost.countDocuments(filter),
   ]);
 
   const blogPosts: BlogPostCard[] = docs.map((doc) => {
