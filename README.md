@@ -8,10 +8,13 @@ Live demo: [https://threadblog.vercel.app](https://threadblog.vercel.app)
 
 - Paginated article feed, newest first
 - Article page with cover image, category, reading time, author and sanitized rich-text content
-- Comments with a star rating, loaded progressively in a side panel; authors can delete their own comments
+- Reading time calculated automatically on the server from the article text
+- Comments with a star rating, newest first, loaded progressively in a side panel; authors can delete their own comments
 - Registration and login with email and password, plus a one-click guest account for demos
-- Protected article creation with a rich-text editor, category selection, reading time and cover image
+- Protected article creation with a rich-text editor, category selection and cover image
 - Cover images uploaded directly from the browser to Cloudinary through server-signed requests (JPG, PNG or WebP, up to 5 MB), or provided as a URL
+- Light and dark mode, remembered across visits
+- Custom 404 page
 - Responsive layout
 
 ## Roadmap
@@ -21,8 +24,6 @@ Live demo: [https://threadblog.vercel.app](https://threadblog.vercel.app)
 - Edit and delete own articles
 - User profile management
 - Favorites to read articles later
-- Light and dark mode
-- Custom 404 page and newest-first comment ordering
 
 ## Tech stack
 
@@ -69,13 +70,33 @@ CLOUDINARY_API_KEY=
 CLOUDINARY_API_SECRET=
 ```
 
-`AUTH_SECRET` can be generated with `npx auth secret`. Then start the development server:
+`AUTH_SECRET` can be generated with `npx auth secret`. Use a dedicated development database (see [Databases](#databases)), then fill it with demo data and start the development server:
 
 ```bash
+npm run seed:dev
 npm run dev
 ```
 
 The app is available at `http://localhost:3000`.
+
+## Databases
+
+The project uses one database per environment, all on the same MongoDB cluster. Only the database name in `DB_URL` changes:
+
+| Environment | Database           | Configured in   |
+| ----------- | ------------------ | --------------- |
+| Production  | `thread_blog`      | Vercel          |
+| Development | `thread_blog_dev`  | `.env.local`    |
+| End-to-end  | `thread_blog_test` | `e2e/.env.test` |
+
+The seed script empties a database and fills it with 10 authors, 50 articles and 500 comments. It only accepts the three names above, and for production it asks you to type the database name before erasing anything.
+
+```bash
+npm run seed:dev     # reads DB_URL from .env.local
+npm run seed:prod    # reads DB_URL from .env.prod (git-ignored)
+```
+
+`seed:prod` is also how the public demo is restored to its initial state.
 
 ## End-to-end tests
 
@@ -106,5 +127,5 @@ src/
   hooks/        client-side hooks
 e2e/
   tests/        Playwright specs
-  seed/         seed script and mock data for the test database
+  seed/         seed script and mock data, shared by the test and seed commands
 ```
