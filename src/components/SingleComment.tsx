@@ -2,6 +2,7 @@ import { formatDistanceToNow } from "date-fns";
 import { Trash2 } from "lucide-react";
 import type { CommentItem } from "@/lib/comments";
 import StarRating from "./StarRating";
+import Avatar from "./Avatar";
 
 export default function SingleComment({
   comment,
@@ -17,11 +18,9 @@ export default function SingleComment({
       <div className="d-flex justify-content-between align-items-start w-100">
         <div className="comment-author-profile-container">
           <div className="comment-author-profile-picture-container">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              className="w-100 object-fit-cover d-block"
+            <Avatar
+              name={`${comment.author.name} ${comment.author.surname}`}
               src={comment.author.avatar}
-              alt="comment author profile picture"
             />
           </div>
           <div className="d-flex flex-column">

@@ -19,11 +19,7 @@ const authorSchema = new Schema(
     },
     googleId: { type: String },
     githubId: { type: String },
-    avatar: {
-      type: String,
-      default:
-        "https://img.freepik.com/premium-vector/default-avatar-profile-icon-social-media-user-image-gray-avatar-icon-blank-profile-silhouette-vector-illustration_561158-3485.jpg?w=360",
-    },
+    avatar: { type: String },
     blogPosts: [{ type: Schema.Types.ObjectId, ref: "blogPost", default: [] }],
     comments: [{ type: Schema.Types.ObjectId, ref: "comment", default: [] }],
   },
