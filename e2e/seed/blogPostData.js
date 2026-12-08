@@ -32,7 +32,7 @@ module.exports = [
 <p>Three trends are worth following. The first is dedicated silicon: phones, laptops and even tiny microcontrollers now ship with accelerators designed for machine learning, which makes local intelligence cheaper every year. The second is better tooling, as frameworks and platforms hide the complexity of deploying and updating code across fleets of devices. The third is the arrival of faster mobile networks, which blur the line between a device and the nearby infrastructure that supports it.</p>
 <p>If you build software, the practical question is no longer "cloud or edge?" but "which parts of this system need to be fast, private or resilient, and which can afford to wait?" Answering it honestly usually points to a mix. The cloud will remain the brain of many systems, but more of the reflexes will live at the edge, close to the world they respond to.</p>`,
     readTime: { value: 6, unit: "minutes" },
-    cover: "https://picsum.photos/2000",
+    cover: "/seed/covers/the-silent-revolution-of-edge-computing.svg",
   },
   {
     category: "Lifestyle",
@@ -64,7 +64,7 @@ module.exports = [
 <blockquote><p>The goal is not to do everything slowly, but to do the right things at the right speed.</p></blockquote>
 <p>That sentence is easy to agree with and hard to practise, because the culture around us pulls the other way. It helps to think of it as an experiment instead of a rule. Try a slower morning for a week, or a phone-free dinner, and pay attention to what changes. If your days feel a little roomier and your attention a little steadier, you have found something worth keeping. If not, you have lost nothing but a few minutes of hurry.</p>`,
     readTime: { value: 5, unit: "minutes" },
-    cover: "https://picsum.photos/2000",
+    cover: "/seed/covers/the-art-of-slow-living-in-a-fast-paced-world.svg",
   },
   {
     category: "Coding",
@@ -100,7 +100,7 @@ module.exports = [
 <h2>Is it worth the time?</h2>
 <p>Not every developer needs Rust in their daily work, and it is not the right tool for every job. For a quick prototype or a data analysis script, other languages will get you there faster. But as a way of understanding memory, concurrency and the cost of abstractions, it is hard to beat. Even if you never ship a line of it, the habits you pick up will make your other code more careful. For a modest investment of a few weeks, that is a good trade.</p>`,
     readTime: { value: 5, unit: "minutes" },
-    cover: "https://picsum.photos/2000",
+    cover: "/seed/covers/why-every-developer-should-learn-rust-in-2024.svg",
   },
   {
     category: "Travel",
@@ -136,7 +136,8 @@ module.exports = [
 <h2>Travel as a guest</h2>
 <p>Responsible tourism is largely a matter of attitude. You are a guest in a place where people live, work and raise children, not a visitor to a museum with an exit. If you arrive curious, stay a while, spend your money locally and tread lightly, you become part of the solution instead of the problem. Venice has survived for more than a thousand years. With a little care from those who come to admire it, it may survive many more.</p>`,
     readTime: { value: 5, unit: "minutes" },
-    cover: "https://picsum.photos/2000",
+    cover:
+      "/seed/covers/sustainable-tourism-how-to-visit-venice-without-killing-it.svg",
   },
   {
     category: "Business",
@@ -167,7 +168,8 @@ module.exports = [
 <p>Even if your employer still values the clock, you can move toward a results mindset. Define what a good week looks like in terms of outcomes, not hours. Protect the time of day when you think best for the work that demands it. Communicate progress in writing, so your contribution is visible without long hours. And learn to say clearly what you will deliver and by when, because reliability is the currency of trust.</p>
 <p>The nine-to-five will not vanish overnight, and for many jobs it will remain sensible. But as the link between hours and value continues to loosen, the organisations that thrive will be those that measure what people accomplish instead of how long they sit. That is not a lowering of standards. It is a more honest way of holding them.</p>`,
     readTime: { value: 5, unit: "minutes" },
-    cover: "https://picsum.photos/2000",
+    cover:
+      "/seed/covers/the-death-of-the-9-to-5-why-results-matter-more-than-hours.svg",
   },
   {
     category: "Health",
@@ -198,7 +200,8 @@ module.exports = [
 <p>If you have persistent digestive symptoms, unexplained weight loss, blood in the stool or a long-lasting low mood, speak with a doctor. These are not problems to solve with a new diet. The research on the gut and the brain is promising, but it is not a replacement for medical care.</p>
 <p>What it does offer is a useful change of perspective. The body is not a collection of separate parts, and what we eat is more than fuel. It is information for a system that is listening closely. Paying attention to that system, with variety, patience and a little curiosity, is a reasonable investment in both digestion and mood.</p>`,
     readTime: { value: 5, unit: "minutes" },
-    cover: "https://picsum.photos/2000",
+    cover:
+      "/seed/covers/the-gut-brain-axis-why-your-food-affects-your-mood.svg",
   },
   {
     category: "Design",
@@ -228,7 +231,7 @@ module.exports = [
 <p>It would be easy to read all this as a swing away from minimalism toward decoration. A better reading is that the pendulum is settling in the middle. The discipline of minimalism, with its respect for focus and economy, remains valuable. What is changing is the realisation that economy is a means and not an end. The best products are not the ones with the fewest elements, but the ones in which every element earns its place, including the ones that exist to make you smile.</p>
 <p>For designers, the question to ask is simple: how do I want someone to feel when they use this? If the answer is "relieved", "confident" or "a little delighted", then clarity and character are working together. That is the real promise of emotional design, and it is a more interesting one than any visual trend.</p>`,
     readTime: { value: 5, unit: "minutes" },
-    cover: "https://picsum.photos/2000",
+    cover: "/seed/covers/beyond-minimalism-the-rise-of-emotional-design.svg",
   },
   {
     category: "Finance",
@@ -260,7 +263,7 @@ module.exports = [
 <p>In ten years, banks will almost certainly still exist. They hold deposits, extend credit and provide trust that code alone does not replicate. But they may look different: more of their infrastructure will probably run on shared digital ledgers, and some of their services, particularly payments and trading, will face real competition from software-based alternatives.</p>
 <p>The more useful question for individuals is not which side will win, but how to use each sensibly. Treat any high-yield promise with suspicion, understand what you are exposed to, and never put in money you cannot afford to lose. This article is general information, not financial advice, and it is worth speaking to a qualified professional before making decisions about your own savings.</p>`,
     readTime: { value: 5, unit: "minutes" },
-    cover: "https://picsum.photos/2000",
+    cover: "/seed/covers/defi-vs-tradfi-will-banks-exist-in-10-years.svg",
   },
   {
     category: "Technology",
@@ -291,7 +294,7 @@ module.exports = [
 <p>Behind the technical debate lies a more human one. We have always struggled with the fact that people die, and every culture has built rituals to hold onto the dead while letting them go. Digital immortality offers a new tool, and like any tool it can be used well or badly. It might help someone say goodbye, or it might make it impossible to.</p>
 <p>The wisest approach may be modest. Use technology to preserve memories, stories and recordings, which are real and belong to the person. Be wary of systems that claim to preserve the person themselves. A good memorial helps us remember who someone was; it does not pretend they are still here.</p>`,
     readTime: { value: 5, unit: "minutes" },
-    cover: "https://picsum.photos/2000",
+    cover: "/seed/covers/the-ethics-of-digital-immortality.svg",
   },
   {
     category: "Self Improvement",
@@ -325,7 +328,7 @@ module.exports = [
 <blockquote><p>We suffer more often in imagination than in reality.</p></blockquote>
 <p>That line, from Seneca, captures both sides of the practice. Used badly, imagination multiplies our fears. Used deliberately and briefly, it can take the sting out of them, and remind us what is worth protecting while we still have it.</p>`,
     readTime: { value: 5, unit: "minutes" },
-    cover: "https://picsum.photos/2000",
+    cover: "/seed/covers/the-power-of-negative-visualization.svg",
   },
   {
     category: "Coding",
@@ -359,7 +362,7 @@ module.exports = [
 <p>The most honest summary is that Mojo is promising but unproven. It addresses a real problem with a thoughtful design and an experienced team. It has not yet shown that it can win the trust, ecosystem and stability that a lasting language requires. The next few years will tell whether it becomes a serious companion to Python or an interesting experiment that influenced others.</p>
 <p>Either outcome would be useful. Competition forces the existing tools to improve, and the questions Mojo raises, about how much performance a high-level language should expose, are the ones the whole community needs to answer.</p>`,
     readTime: { value: 5, unit: "minutes" },
-    cover: "https://picsum.photos/2000",
+    cover: "/seed/covers/the-rise-of-mojo-a-new-challenger-for-python.svg",
   },
   {
     category: "Lifestyle",
@@ -394,7 +397,7 @@ module.exports = [
 <h2>Designing for how life feels</h2>
 <p>The best architecture starts with a question that is easy to forget: how will it feel to live here? Beyond appearance and efficiency, a space is a daily experience, repeated thousands of times. When we choose light over gloom, shared space over isolation and human scale over monumentality, we are making a small, steady investment in happiness. And since most of us spend the majority of our lives indoors, that is an investment worth making.</p>`,
     readTime: { value: 5, unit: "minutes" },
-    cover: "https://picsum.photos/2000",
+    cover: "/seed/covers/the-architecture-of-happiness-how-spaces-shape-us.svg",
   },
   {
     category: "Business",
@@ -425,7 +428,8 @@ module.exports = [
 <p>Probably not in the sense of a collapse. Subscriptions are too convenient and too profitable to vanish, and many people are happy with a small number of services they use constantly. What is more likely is a shakeout. Consumers will keep the few services they value most and drop the rest, and businesses will face higher churn, more competition for each slot and greater pressure to demonstrate their worth.</p>
 <p>The result may be healthier. The model works best when people choose it deliberately, not when they drift into it. If you have not looked at your recurring payments recently, a quiet hour with your bank statement is a good start. You may find that the best savings are not in dramatic sacrifices, but in the forgotten subscription you have been supporting for years.</p>`,
     readTime: { value: 5, unit: "minutes" },
-    cover: "https://picsum.photos/2000",
+    cover:
+      "/seed/covers/the-subscription-fatigue-are-we-reaching-the-breaking-point.svg",
   },
   {
     category: "Technology",
@@ -462,7 +466,7 @@ module.exports = [
 <p>It is unlikely that screens will disappear. More plausibly, spatial computing will find a place alongside them, much as phones did not abolish laptops. We may see headsets for immersive work and entertainment, lighter glasses for glanceable information, and a long period during which the technology improves quietly.</p>
 <p>The deeper point is that computing is slowly becoming less confined to a device and more part of the environment. Whether that happens through glasses, headsets or something we have not yet imagined, the direction is clear. The question for designers and users alike is how to ensure that when digital information leaves the screen, it comes into our world on terms that serve us.</p>`,
     readTime: { value: 5, unit: "minutes" },
-    cover: "https://picsum.photos/2000",
+    cover: "/seed/covers/the-spatial-computing-era-beyond-the-screen.svg",
   },
   {
     category: "Travel",
@@ -501,7 +505,7 @@ module.exports = [
 <p>Vanlife is neither a scam nor a fairy tale. It is a way of living with trade-offs, as any lifestyle is. For some people, the discomfort is a fair price for the freedom. For others, the reality does not match the dream, and that is no failure.</p>
 <p>The next time you see a perfect van at sunrise, remember what is outside the frame: the search for a parking spot, the full water tank, the repair bill and the dishes. If the dream still appeals after you have thought about all that, it is probably one worth chasing.</p>`,
     readTime: { value: 5, unit: "minutes" },
-    cover: "https://picsum.photos/2000",
+    cover: "/seed/covers/the-vanlife-myth-reality-vs-instagram.svg",
   },
   {
     category: "Health",
@@ -537,7 +541,7 @@ module.exports = [
 <p>The real lesson of the glucose conversation is not that sugar is poison or that carbohydrates must be avoided. It is that the way we eat matters as much as what we eat. Meals built around whole foods, with fibre and protein, eaten at a reasonable pace and followed by a little movement, are kinder to the body and tend to feel better in the afternoon.</p>
 <p>That is a modest revolution, and one most people can start at the next meal. Choosing a salad before the pasta or taking a short walk after lunch is not dramatic. But over weeks and months, small habits like these are exactly the ones that add up.</p>`,
     readTime: { value: 5, unit: "minutes" },
-    cover: "https://picsum.photos/2000",
+    cover: "/seed/covers/the-glucose-revolution-stabilizing-your-energy.svg",
   },
   {
     category: "Technology",
@@ -575,7 +579,7 @@ module.exports = [
 <h2>The freedom to choose less</h2>
 <p>The lesson is not to abandon choice, but to treat attention as a limited resource. Sometimes the most freeing thing we can do is narrow the field, rely on a trusted recommendation or accept something good and move on. The next time you find yourself scrolling past a thousand options, consider that the best decision might be to stop looking, and choose the one that is good enough.</p>`,
     readTime: { value: 5, unit: "minutes" },
-    cover: "https://picsum.photos/2000",
+    cover: "/seed/covers/the-paradox-of-choice-in-the-digital-age.svg",
   },
   {
     category: "Coding",
@@ -608,7 +612,7 @@ module.exports = [
 <h2>Not an ending, but a change</h2>
 <p>The junior developer is unlikely to vanish. More plausibly, the role will change, with less emphasis on typing out routine code and more on judgement, review and collaboration from an early stage. The path may be narrower for a while, and it will certainly look different. But software still needs people who understand what it is for, and every senior engineer began as a beginner. The industry has an interest in making sure that path remains open.</p>`,
     readTime: { value: 5, unit: "minutes" },
-    cover: "https://picsum.photos/2000",
+    cover: "/seed/covers/the-death-of-the-junior-developer.svg",
   },
   {
     category: "Business",
@@ -647,7 +651,7 @@ module.exports = [
 <h2>The future of the personal touch</h2>
 <p>Hyper-personalization will continue to grow, as the tools become cheaper and more capable. The retailers that succeed will not be those that collect the most data, but those that use it in ways customers can see and appreciate. The aim, after all, is to recreate what the neighbourhood shopkeeper did naturally: to be useful, remembered and trusted. Technology can help to get there, but only if it remembers that behind every profile there is a person.</p>`,
     readTime: { value: 5, unit: "minutes" },
-    cover: "https://picsum.photos/2000",
+    cover: "/seed/covers/hyper-personalization-the-new-frontier-of-retail.svg",
   },
   {
     category: "Design",
@@ -689,7 +693,7 @@ module.exports = [
 <p>Colour is a powerful tool and easy to over-interpret. It does not make people buy, and no shade of red will rescue a poor product. What it does is shape first impressions, help people recognise you and support the story you tell through everything else. The best brand colours are chosen with care for their audience, their category and their purpose, and then used with discipline for years.</p>
 <p>When you next notice a colour that you instantly connect with a brand, consider how it got there. Behind it is usually not a secret code, but a long period of consistent use, backed by a sensible choice in the first place.</p>`,
     readTime: { value: 5, unit: "minutes" },
-    cover: "https://picsum.photos/2000",
+    cover: "/seed/covers/the-psychology-of-color-in-branding.svg",
   },
   {
     category: "Technology",
@@ -726,7 +730,7 @@ module.exports = [
 <p>The most likely future is neither the utopia of effortless labour nor the dystopia of mass replacement. It is a gradual, uneven arrival: first in controlled environments, performing narrow tasks under supervision, then slowly broader as the technology matures and costs fall. Progress in robotics has repeatedly turned out to be slower than enthusiasts predicted and, eventually, more significant than sceptics expected.</p>
 <p>Whether it brings efficiency or anxiety will depend less on the machines than on the choices we make around them. Rules, training, and a willingness to share the benefits will matter as much as engineering. The robots are coming slowly. What we decide to do with them is still entirely up to us.</p>`,
     readTime: { value: 5, unit: "minutes" },
-    cover: "https://picsum.photos/2000",
+    cover: "/seed/covers/the-rise-of-humanoid-robots-efficiency-or-anxiety.svg",
   },
   {
     category: "Travel",
@@ -766,7 +770,8 @@ module.exports = [
 <h2>What we bring back</h2>
 <p>People who travel slowly often describe returning with something other than souvenirs: a few friendships, a better understanding of a place and a feeling of having actually been somewhere. The photographs are fewer, but the memories are sharper. In a world that encourages us to hurry, deciding to stay a little longer may be the most luxurious way to see it.</p>`,
     readTime: { value: 5, unit: "minutes" },
-    cover: "https://picsum.photos/2000",
+    cover:
+      "/seed/covers/the-new-era-of-slow-travel-why-we-re-staying-longer.svg",
   },
   {
     category: "Business",
@@ -809,7 +814,8 @@ module.exports = [
 <h2>Beyond the slogan</h2>
 <p>The enduring lesson of the "quiet quitting" conversation is not about a trend, but about trust. Engagement cannot be demanded. It grows when people feel respected, fairly treated and part of something worth caring about. Organisations that understand this will not need to worry about the next viral term, because they will have built a workplace in which people want to give their best.</p>`,
     readTime: { value: 5, unit: "minutes" },
-    cover: "https://picsum.photos/2000",
+    cover:
+      "/seed/covers/the-quiet-quitting-myth-and-the-real-problem-with-engagement.svg",
   },
   {
     category: "Coding",
@@ -842,7 +848,7 @@ module.exports = [
 <p>The most credible vision of Web3 is smaller than the original one. It is not a replacement for the whole internet, but a set of tools that fit certain problems: moving value, proving ownership, coordinating without a central party. Those uses may be less thrilling than a revolution, but they are more likely to last.</p>
 <p>For developers, the lesson is to be sceptical of slogans and curious about mechanisms. The technology will not be judged by the price of tokens, but by whether people find it useful. Where it meets that test, it will persist, and where it does not, it will fade, as every overhyped technology eventually does.</p>`,
     readTime: { value: 5, unit: "minutes" },
-    cover: "https://picsum.photos/2000",
+    cover: "/seed/covers/web3-beyond-the-hype-and-into-utility.svg",
   },
   {
     category: "Lifestyle",
@@ -881,7 +887,8 @@ module.exports = [
 <p>JOMO ultimately points to the idea of having enough. Enough experiences, enough information, enough stimulation. In a culture that tells us there is always something better elsewhere, deciding that what you have is sufficient is quietly radical.</p>
 <p>The next time you feel the familiar pull of a notification about something you are missing, pause. Ask whether you actually want to be there, or whether you merely dislike the thought of not being invited. More often than not, the evening you have is the one you would have chosen.</p>`,
     readTime: { value: 4, unit: "minutes" },
-    cover: "https://picsum.photos/2000",
+    cover:
+      "/seed/covers/the-joy-of-missing-out-jomo-in-a-hyper-connected-era.svg",
   },
   {
     category: "Business",
@@ -921,7 +928,7 @@ module.exports = [
 <h2>A reflection of a changing workplace</h2>
 <p>The fractional model reflects a broader shift in how we think about work. Roles that once were tied to a single employer are being unbundled, and expertise is increasingly rented in the amount needed. It does not replace the traditional executive, but it widens the options. For small and growing companies, it offers access to experience that was once out of reach, and for seasoned professionals, a way to keep working on their own terms.</p>`,
     readTime: { value: 5, unit: "minutes" },
-    cover: "https://picsum.photos/2000",
+    cover: "/seed/covers/the-rise-of-the-fractional-executive.svg",
   },
   {
     category: "Technology",
@@ -959,7 +966,7 @@ module.exports = [
 <p>In the next few years, the most realistic progress will be medical: better communication tools for people who cannot speak, improved control of prosthetics and perhaps treatments for conditions such as paralysis or certain neurological disorders. Consumer devices will likely remain modest, offering wellness features and simple controls.</p>
 <p>So can we type with our thoughts? In a narrow sense, some people already do, with remarkable effort and equipment. For the rest of us, the keyboard is safe. The real significance of neurotechnology lies not in replacing the way we type, but in restoring a voice and independence to those who have lost them.</p>`,
     readTime: { value: 5, unit: "minutes" },
-    cover: "https://picsum.photos/2000",
+    cover: "/seed/covers/neurotech-can-we-type-with-our-thoughts.svg",
   },
   {
     category: "Lifestyle",
@@ -997,7 +1004,7 @@ module.exports = [
 <h2>A city built around people</h2>
 <p>Whatever its name, the underlying principle is hard to argue with: cities should make daily life easier, not harder. Not every neighbourhood can or should be identical, and a good plan must respect local conditions, protect affordability and remain open to the wider city. But the core ambition, to let people spend less time in transit and more time living, is a worthwhile one. Many of the best-loved places in the world already work that way. The challenge is to make them the rule instead of the exception.</p>`,
     readTime: { value: 5, unit: "minutes" },
-    cover: "https://picsum.photos/2000",
+    cover: "/seed/covers/the-15-minute-city-reimagining-urban-life.svg",
   },
   {
     category: "Coding",
@@ -1028,7 +1035,7 @@ module.exports = [
 <p>The most plausible outcome is not the disappearance of local development, but a blend. Many developers already use a mixture: writing code locally while running services in the cloud, or connecting their local editor to a remote machine for particular tasks. The boundary between local and remote is becoming blurry, and tools increasingly allow you to choose where each part of the workflow runs.</p>
 <p>If you are curious, you can try it with little risk. Open a project in a cloud workspace, work on it for a day and compare it with your usual setup. Pay attention to what feels better and what feels worse, and decide on that basis. The most useful lesson is that your environment is a choice, not a given. The best one is the one that lets you and your team write good software with the least friction.</p>`,
     readTime: { value: 4, unit: "minutes" },
-    cover: "https://picsum.photos/2000",
+    cover: "/seed/covers/the-end-of-local-development.svg",
   },
   {
     category: "Health",
@@ -1067,7 +1074,7 @@ module.exports = [
 <h2>The human is not a machine</h2>
 <p>The metaphor of optimisation has its limits. Bodies are not engines to be tuned, and wellbeing is not simply a set of metrics. Happiness, connection, rest and enjoyment resist measurement, and a life organised entirely around self-improvement can become joyless. The most valuable insight of the biohacking movement may be its curiosity: the willingness to pay attention to your body and learn from it. Combined with humility and good evidence, that attitude can serve you well. Without them, it is just another way of being anxious.</p>`,
     readTime: { value: 5, unit: "minutes" },
-    cover: "https://picsum.photos/2000",
+    cover: "/seed/covers/biohacking-optimizing-the-human-machine.svg",
   },
   {
     category: "Design",
@@ -1102,7 +1109,7 @@ module.exports = [
 <p>There is a common pattern in accessibility: features designed for people with particular needs end up helping everyone. Subtitles, originally meant for deaf viewers, are used by people in noisy places. Clear instructions help anyone who is tired, stressed or in a hurry. A calm, well-structured interface is easier for everyone to use, particularly under pressure.</p>
 <p>Designing for neurodiversity is therefore not a niche concern. It asks us to remember that people think differently, and to build things that allow for that. The result is not a compromise, but a more humane and more usable product.</p>`,
     readTime: { value: 5, unit: "minutes" },
-    cover: "https://picsum.photos/2000",
+    cover: "/seed/covers/designing-for-neurodiversity.svg",
   },
   {
     category: "Technology",
@@ -1143,7 +1150,7 @@ module.exports = [
 <h2>A smaller, kinder web</h2>
 <p>The renaissance of personal websites is not a rejection of social media, and most people who build them still use the large platforms. It is a recognition that a healthy online life needs a home base, somewhere stable and under your control. If you have been thinking about it, there is no need to wait for a perfect design or a grand idea. Publish a single page about who you are and what you care about. It will probably look a little like the early web, and that is a good place to start.</p>`,
     readTime: { value: 5, unit: "minutes" },
-    cover: "https://picsum.photos/2000",
+    cover: "/seed/covers/the-renaissance-of-personal-websites.svg",
   },
   {
     category: "Business",
@@ -1183,7 +1190,7 @@ module.exports = [
 <h2>Quiet does not mean weak</h2>
 <p>The belief that leaders must be loud is a habit, not a law. What teams need from a leader is clarity, trust, good judgement and the ability to bring out the best in others. Those qualities appear in people of all temperaments. If you are an introvert who has doubted your suitability for leadership, consider that the world has plenty of voices already. It may be short of people who listen.</p>`,
     readTime: { value: 5, unit: "minutes" },
-    cover: "https://picsum.photos/2000",
+    cover: "/seed/covers/the-power-of-introverted-leadership.svg",
   },
   {
     category: "Coding",
@@ -1224,7 +1231,8 @@ module.exports = [
 <p>None of this means abandoning clean code. Good names, small functions and clear structure reduce the need for comments and are the first line of communication. But no amount of clean code can explain context, intent and trade-offs. That is the role of documentation.</p>
 <p>The next time you finish a feature, take an extra twenty minutes to write down what it does, how to use it and why it was built this way. It will rarely feel urgent. But months later, when someone opens the project and understands it in minutes instead of hours, you will have written the most useful code of the whole task.</p>`,
     readTime: { value: 5, unit: "minutes" },
-    cover: "https://picsum.photos/2000",
+    cover:
+      "/seed/covers/why-documentation-is-the-most-important-code-you-write.svg",
   },
   {
     category: "Travel",
@@ -1262,7 +1270,7 @@ module.exports = [
 <p>The staycation reminds us that rest is not a matter of geography. What restores us is time, attention and a break from obligation. These can be found anywhere, including a park bench, a local café or a quiet afternoon in your own garden.</p>
 <p>Perhaps the most lasting benefit is what you carry back into ordinary life. A person who has learned to find pleasure in their own neighbourhood does not need to wait for the next flight to feel that they are on holiday. They have discovered that curiosity is portable, and that the world worth exploring begins at the front door.</p>`,
     readTime: { value: 5, unit: "minutes" },
-    cover: "https://picsum.photos/2000",
+    cover: "/seed/covers/the-philosophy-of-the-staycation.svg",
   },
   {
     category: "Technology",
@@ -1299,7 +1307,7 @@ module.exports = [
 <h2>A question of choices</h2>
 <p>AI is neither inherently green nor inherently harmful. Its footprint depends on decisions about energy, design and purpose. The questions to ask are practical ones: how much power does this require, where does it come from, and is the benefit worth the cost? As the technology becomes part of everyday life, treating its environmental impact as a design requirement, not an afterthought, will be one of the most important tasks for the people who build it.</p>`,
     readTime: { value: 5, unit: "minutes" },
-    cover: "https://picsum.photos/2000",
+    cover: "/seed/covers/the-carbon-footprint-of-ai.svg",
   },
   {
     category: "Lifestyle",
@@ -1339,7 +1347,7 @@ module.exports = [
 <h2>An invitation</h2>
 <p>If you wish for more depth in your relationships, you do not need to wait for a special occasion. Next time you meet a friend, leave your phone in your pocket and ask a question you have never asked. You may be surprised by how willing they are, and by how much you learn about someone you thought you knew. A lost art, in this case, is mostly a matter of remembering to practise it.</p>`,
     readTime: { value: 5, unit: "minutes" },
-    cover: "https://picsum.photos/2000",
+    cover: "/seed/covers/the-lost-art-of-deep-conversation.svg",
   },
   {
     category: "Business",
@@ -1380,7 +1388,7 @@ module.exports = [
 <h2>Both, in the right proportion</h2>
 <p>The future will not belong to generalists alone, any more than the past belonged only to specialists. What is changing is the premium on adaptability and synthesis. In a world where specific skills can be automated or become outdated, the ability to learn, to combine ideas and to see how the parts fit together is becoming a foundation for a career. If you have ever worried that your varied interests made you unfocused, it may be worth considering that they are your most valuable asset.</p>`,
     readTime: { value: 5, unit: "minutes" },
-    cover: "https://picsum.photos/2000",
+    cover: "/seed/covers/why-generalists-will-rule-the-future.svg",
   },
   {
     category: "Coding",
@@ -1420,7 +1428,7 @@ module.exports = [
 <h2>An old question in a new form</h2>
 <p>Underneath the technical details lies a question that the open source movement has always faced: how do we keep knowledge shared, fairly and sustainably, when it becomes enormously valuable? AI makes the stakes higher, but the answers are likely to be familiar ones. Clarity about terms, respect for contributors and a commitment to the commons were the foundation of open source in the first place. They are no less important now.</p>`,
     readTime: { value: 5, unit: "minutes" },
-    cover: "https://picsum.photos/2000",
+    cover: "/seed/covers/the-ethics-of-open-source-in-the-ai-era.svg",
   },
   {
     category: "Health",
@@ -1458,7 +1466,7 @@ module.exports = [
 <h2>Not an escape, but a choice</h2>
 <p>The point of unplugging is not to prove that you can live without a phone or to condemn technology. It is to regain the ability to decide when and how you use it. The most useful result of a detox is often a clearer sense of which uses you value and which you do not. Keep the first, drop the second, and you will have done more than any weekend of abstinence could achieve.</p>`,
     readTime: { value: 5, unit: "minutes" },
-    cover: "https://picsum.photos/2000",
+    cover: "/seed/covers/digital-detox-the-science-of-unplugging.svg",
   },
   {
     category: "Design",
@@ -1496,7 +1504,7 @@ module.exports = [
 <p>It is tempting to see these changes as an endless cycle between ornament and austerity, each generation rejecting the last. A more useful view is that design tools expand, and that each phase leaves behind techniques worth keeping. Flat design taught clarity and economy. The renewed interest in texture reminds us that people are physical creatures who respond to light, shadow and material.</p>
 <p>The best interfaces will probably combine the two: simple structure, with enough depth and feeling to be a pleasure to touch. After all, we do not crave texture because we are nostalgic for leather and wood. We crave it because we have bodies, and we are happiest when what we use acknowledges that.</p>`,
     readTime: { value: 5, unit: "minutes" },
-    cover: "https://picsum.photos/2000",
+    cover: "/seed/covers/the-return-of-skeuomorphism-why-we-crave-texture.svg",
   },
   {
     category: "Technology",
@@ -1541,7 +1549,7 @@ module.exports = [
 <h2>A cautious optimism</h2>
 <p>Personal AI agents may become as ordinary as email, but the path will be uneven. Early versions will make mistakes, and some will be oversold. The sensible stance is to be curious and careful: try them on tasks where errors are cheap, keep your hand on the wheel for those where they are not, and remember that delegating a task does not delegate responsibility for the outcome.</p>`,
     readTime: { value: 5, unit: "minutes" },
-    cover: "https://picsum.photos/2000",
+    cover: "/seed/covers/the-rise-of-personal-ai-agents.svg",
   },
   {
     category: "Business",
@@ -1578,7 +1586,7 @@ module.exports = [
 <h2>Profit and purpose, together</h2>
 <p>The most valuable aspect of the movement may be the question it asks of every company: for whom do you exist? A label cannot answer that on its own, but it can encourage companies to measure what they usually ignore and to be accountable for it. Used with a healthy degree of scepticism by consumers and with honesty by businesses, it is one tool among several for aligning commerce with the interests of the people and places it touches.</p>`,
     readTime: { value: 5, unit: "minutes" },
-    cover: "https://picsum.photos/2000",
+    cover: "/seed/covers/the-b-corp-movement-profit-with-purpose.svg",
   },
   {
     category: "Coding",
@@ -1618,7 +1626,7 @@ module.exports = [
 <h2>A balance, not a replacement</h2>
 <p>None of this diminishes technical skill, which remains the foundation of the profession. A charming engineer who cannot build reliable systems will not last long. The point is that technical ability and human ability multiply each other. The engineers whom teams most want to work with, and whom companies most want to promote, are usually those who combine both. Since technical skills tend to be taught in schools and courses, while human ones are often left to chance, it is worth deciding to practise them deliberately.</p>`,
     readTime: { value: 5, unit: "minutes" },
-    cover: "https://picsum.photos/2000",
+    cover: "/seed/covers/the-importance-of-soft-skills-for-engineers.svg",
   },
   {
     category: "Self Improvement",
@@ -1652,7 +1660,7 @@ module.exports = [
 <h2>Small things, steadily</h2>
 <p>The beauty of this approach is that it is available to almost everyone. You do not need unusual talent, large amounts of money or a free year. You need a small, repeatable action and the patience to continue. Choose one thing that matters to you, make it ridiculously easy and do it today. A single step will not change your life, but a thousand of them may, and the only way to reach a thousand is to take the first.</p>`,
     readTime: { value: 5, unit: "minutes" },
-    cover: "https://picsum.photos/2000",
+    cover: "/seed/covers/the-power-of-incremental-progress.svg",
   },
   {
     category: "Technology",
@@ -1691,7 +1699,7 @@ module.exports = [
 <p>Quantum computing attracts both exaggeration and cynicism. The truth lies between them. The underlying science is sound, the progress over two decades has been real, and some applications may prove important. But the hardest engineering problems remain, and a general-purpose, error-corrected machine is a long-term project measured in years or decades, not months.</p>
 <p>The right posture for most of us is informed patience. Follow the milestones that matter, such as improvements in error correction and demonstrations on practical problems, ignore the slogans and keep in mind the lesson of 2019: in this field, a spectacular headline is only the beginning of the argument.</p>`,
     readTime: { value: 5, unit: "minutes" },
-    cover: "https://picsum.photos/2000",
+    cover: "/seed/covers/the-reality-of-quantum-supremacy.svg",
   },
   {
     category: "Lifestyle",
@@ -1736,7 +1744,7 @@ module.exports = [
 <h2>A calmer digital home</h2>
 <p>People who declutter their digital lives often describe the result in simple terms: it feels quieter. They find things more quickly, feel less scattered and are better able to concentrate on what they are doing. The tools remain, but they sit in the background where they belong. A tidy digital life, like a tidy home, is not an end in itself. It is a way of making room for what matters.</p>`,
     readTime: { value: 5, unit: "minutes" },
-    cover: "https://picsum.photos/2000",
+    cover: "/seed/covers/digital-minimalism-decluttering-your-virtual-life.svg",
   },
   {
     category: "Business",
@@ -1775,7 +1783,8 @@ module.exports = [
 <h2>Small by design</h2>
 <p>The solopreneur model is, at its best, a deliberate choice for a certain kind of life: modest in scale, high in autonomy and aligned with one's own priorities. It will not appeal to everyone, and it should not be romanticised. But the tools that make it possible are available to nearly everyone, and for those who want to build something of their own, on their own terms, there has never been a better moment to try.</p>`,
     readTime: { value: 5, unit: "minutes" },
-    cover: "https://picsum.photos/2000",
+    cover:
+      "/seed/covers/the-solopreneur-era-building-a-one-person-business.svg",
   },
   {
     category: "Coding",
@@ -1815,7 +1824,7 @@ module.exports = [
 <p>It is tempting to treat programming styles as rival teams. In practice, good developers draw on several. Object-oriented design is effective for modelling certain domains, and imperative code is sometimes the clearest way to express an algorithm. What functional programming offers is a set of habits that make programs more predictable: be explicit about inputs and outputs, limit hidden state and keep side effects under control.</p>
 <p>That is why it is making a comeback. The ideas did not change. The world caught up with them, and software that must run on many cores, be tested thoroughly and evolve for years benefits from exactly the discipline these old ideas provide.</p>`,
     readTime: { value: 5, unit: "minutes" },
-    cover: "https://picsum.photos/2000",
+    cover: "/seed/covers/functional-programming-why-it-s-making-a-comeback.svg",
   },
   {
     category: "Health",
@@ -1856,6 +1865,6 @@ module.exports = [
 <h2>A shared responsibility</h2>
 <p>The remedy for loneliness is, in the end, one another. In a world designed for speed and convenience, connection takes time and deliberate effort, and it rarely appears on its own. We can each make small choices: to knock on a door, to send the message, to stay for a conversation. Together they add up to the kind of community in which people are less likely to feel alone. Being connected, it turns out, is not a matter of technology. It is a matter of being there for each other.</p>`,
     readTime: { value: 5, unit: "minutes" },
-    cover: "https://picsum.photos/2000",
+    cover: "/seed/covers/the-loneliness-epidemic-in-a-connected-world.svg",
   },
 ];
