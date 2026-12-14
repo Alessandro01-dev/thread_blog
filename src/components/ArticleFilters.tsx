@@ -26,13 +26,15 @@ export default function ArticleFilters({
   const [isOpen, setIsOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(-1);
 
-  const [result, setResult] = useState<{ q: string; items: Suggestion[] }>({
-    q: "",
-    items: [],
-  });
+  const [result, setResult] = useState<{
+    q: string;
+    category: string;
+    items: Suggestion[];
+  }>({ q: "", category: "", items: [] });
 
   const trimmed = text.trim();
-  const suggestions = result.q === trimmed ? result.items : [];
+  const suggestions =
+    result.q === trimmed && result.category === category ? result.items : [];
   const showList = isOpen && suggestions.length > 0;
 
   const options = categories.map((name) => ({ value: name, label: name }));
@@ -43,13 +45,14 @@ export default function ArticleFilters({
     const controller = new AbortController();
     const timer = setTimeout(async () => {
       try {
-        const res = await fetch(
-          `/api/articles/suggestions?q=${encodeURIComponent(trimmed)}`,
-          { signal: controller.signal },
-        );
+        const params = new URLSearchParams({ q: trimmed });
+        if (category) params.set("category", category);
+        const res = await fetch(`/api/articles/suggestions?${params}`, {
+          signal: controller.signal,
+        });
         if (!res.ok) return;
         const items: Suggestion[] = await res.json();
-        setResult({ q: trimmed, items });
+        setResult({ q: trimmed, category, items });
         setActiveIndex(-1);
       } catch {}
     }, DEBOUNCE_MS);
@@ -58,7 +61,7 @@ export default function ArticleFilters({
       clearTimeout(timer);
       controller.abort();
     };
-  }, [trimmed]);
+  }, [trimmed, category]);
 
   const apply = (nextText: string, nextCategory: string) => {
     const params = new URLSearchParams();
