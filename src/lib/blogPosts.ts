@@ -23,6 +23,25 @@ export async function getBlogCategories() {
   return categories.sort((a, b) => a.localeCompare(b));
 }
 
+export type ArticleSuggestion = { id: string; title: string };
+
+export async function getArticleSuggestions(
+  query: string,
+  limit = 5,
+): Promise<ArticleSuggestion[]> {
+  await connectToDatabase();
+
+  const docs = await BlogPost.find({
+    title: { $regex: escapeRegExp(query), $options: "i" },
+  })
+    .sort({ createdAt: -1, _id: -1 })
+    .limit(limit)
+    .select("title")
+    .lean();
+
+  return docs.map((doc) => ({ id: String(doc._id), title: doc.title }));
+}
+
 export async function getBlogPosts(
   page: number,
   pageSize: number,
