@@ -119,3 +119,15 @@ test("suggestions can be used with the keyboard", async ({ page }) => {
   await search.press("Enter");
   await expect(page).toHaveURL(/\/detailsArticlePage\/.+/);
 });
+
+test("suggestions respect the selected category", async ({ page }) => {
+  await page.goto("/?category=Science");
+  await page
+    .getByRole("combobox", { name: "Search articles by title" })
+    .fill("neuro");
+
+  await expect(page.getByRole("option", { name: /Neurotech/ })).toBeVisible();
+  await expect(
+    page.getByRole("option", { name: /Neurodiversity/ }),
+  ).toHaveCount(0);
+});

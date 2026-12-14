@@ -27,12 +27,14 @@ export type ArticleSuggestion = { id: string; title: string };
 
 export async function getArticleSuggestions(
   query: string,
+  category = "",
   limit = 5,
 ): Promise<ArticleSuggestion[]> {
   await connectToDatabase();
 
   const docs = await BlogPost.find({
     title: { $regex: escapeRegExp(query), $options: "i" },
+    ...(category ? { category } : {}),
   })
     .sort({ createdAt: -1, _id: -1 })
     .limit(limit)
