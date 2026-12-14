@@ -1,6 +1,6 @@
 module.exports = [
   {
-    category: "Technology",
+    category: "Programming",
     title: "The Silent Revolution of Edge Computing",
     content: `<p>For two decades the cloud has been the default answer to almost every question about where software should run. Need storage, compute or a database? Rent it from a data centre and let someone else worry about the hardware. That model works remarkably well, but it rests on an assumption that is quietly breaking down: that it is fine to send data on a long round trip before anything useful happens with it.</p>
 <p>Edge computing challenges that assumption. Instead of shipping every reading, image and click to a distant server, it processes information close to where it is produced: on a phone, inside a car, in a router, or on a small server sitting in the corner of a factory. The change is not dramatic to look at, which is why it has been called a silent revolution. But it is reshaping how a growing number of products are built.</p>
@@ -35,7 +35,7 @@ module.exports = [
     cover: "/seed/covers/the-silent-revolution-of-edge-computing.svg",
   },
   {
-    category: "Lifestyle",
+    category: "Productivity",
     title: "The Art of Slow Living in a Fast-Paced World",
     content: `<p>Somewhere along the way, being busy became a form of status. Ask someone how they are and the most common answer is some version of "swamped". We schedule our lunches, listen to podcasts at double speed, answer messages while walking, and treat any empty moment as a problem to be filled. The promise is that efficiency will eventually buy us time to enjoy our lives. For many people, that moment never arrives.</p>
 <p>Slow living is a response to this. It is not a rejection of modern life, and it does not require moving to a farmhouse or giving up your phone. It is a way of choosing, deliberately, where your attention goes and how fast you move through the day.</p>
@@ -67,7 +67,7 @@ module.exports = [
     cover: "/seed/covers/the-art-of-slow-living-in-a-fast-paced-world.svg",
   },
   {
-    category: "Coding",
+    category: "Programming",
     title: "Why Every Developer Should Learn Rust in 2024",
     content: `<p>Every few years a programming language arrives with a reputation that precedes it. Rust has had one for a while now: fast, safe, difficult. It has topped developer satisfaction surveys for years, and large companies have begun using it for parts of their core infrastructure. You do not have to write Rust for a living to benefit from learning it. For many developers, it is the language that changes how they think about the code they write in every other one.</p>
 <h2>The problem Rust was built to solve</h2>
@@ -234,7 +234,7 @@ module.exports = [
     cover: "/seed/covers/beyond-minimalism-the-rise-of-emotional-design.svg",
   },
   {
-    category: "Finance",
+    category: "Personal Finance",
     title: "DeFi vs. TradFi: Will Banks Exist in 10 Years?",
     content: `<p>Every few years, someone predicts the end of the bank. The argument is usually the same: technology will make intermediaries unnecessary, and people will deal directly with each other. Decentralised finance, known as DeFi, is the latest and most serious version of that claim. It offers lending, trading and savings through software running on public blockchains, with no branch, no manager and no opening hours. So the question deserves a careful answer: will traditional finance, or TradFi, still exist in ten years?</p>
 <h2>What DeFi actually is</h2>
@@ -266,7 +266,7 @@ module.exports = [
     cover: "/seed/covers/defi-vs-tradfi-will-banks-exist-in-10-years.svg",
   },
   {
-    category: "Technology",
+    category: "Society",
     title: "The Ethics of Digital Immortality",
     content: `<p>Imagine receiving a message from someone you lost. Not an old recording or a saved letter, but a new reply, written in their voice and style, responding to what you just said. A growing number of companies and researchers are building exactly this: systems trained on a person's messages, emails, photographs and recordings that can continue to speak after the person has died. Some call it digital immortality. Others find the phrase unsettling. Whatever the label, the technology raises questions that are far older than computing.</p>
 <h2>What is actually being built</h2>
@@ -297,7 +297,7 @@ module.exports = [
     cover: "/seed/covers/the-ethics-of-digital-immortality.svg",
   },
   {
-    category: "Self Improvement",
+    category: "Psychology",
     title: "The Power of Negative Visualization",
     content: `<p>Most advice about the mind points in one direction: think positively, picture success, imagine your goals achieved. It is a pleasant idea, but a surprising amount of research suggests that relentless positive fantasy can backfire. Meanwhile, a much older practice does the opposite. It asks you to deliberately imagine things going wrong, or to picture losing what you have. The Stoic philosophers called it premeditatio malorum, the premeditation of evils, and today it is often referred to as negative visualization.</p>
 <p>It sounds gloomy. In practice, many people find it leaves them calmer, more grateful and better prepared.</p>
@@ -331,7 +331,7 @@ module.exports = [
     cover: "/seed/covers/the-power-of-negative-visualization.svg",
   },
   {
-    category: "Coding",
+    category: "Programming",
     title: "The Rise of Mojo: A New Challenger for Python?",
     content: `<p>Python is, by most measures, the most popular language for data science and machine learning. It is readable, friendly and backed by a vast ecosystem. It is also slow. The standard interpreter can be tens or even hundreds of times slower than compiled languages on tight numerical loops, and this is why nearly all serious Python code for artificial intelligence quietly hands the heavy lifting to libraries written in C, C++ or CUDA. The two-language problem, in which researchers prototype in Python and engineers rewrite the hot paths in something faster, is a long-standing source of friction.</p>
 <p>Mojo is an attempt to remove that friction. Created by Modular, a company founded by Chris Lattner, who earlier built the LLVM compiler infrastructure and the Swift language, it promises Python-like syntax with the performance of systems programming. Whether it can deliver is one of the more interesting questions in programming right now.</p>
@@ -365,7 +365,7 @@ module.exports = [
     cover: "/seed/covers/the-rise-of-mojo-a-new-challenger-for-python.svg",
   },
   {
-    category: "Lifestyle",
+    category: "Psychology",
     title: "The Architecture of Happiness: How Spaces Shape Us",
     content: `<p>We usually think of our moods as something that happens inside us. Yet if you pay attention, you will notice how often they follow the places we are in. A bright room with a view makes a morning easier. A cramped, noisy office wears us down by the afternoon. A small town square invites a stroll, while a car park does not. Buildings and cities are not neutral backdrops. They quietly shape how we feel, what we do and whom we meet.</p>
 <p>The idea that architecture can support wellbeing is not new, but in recent years it has gained support from research in psychology, medicine and urban studies. Understanding it can help us design better cities and also make better choices in our own homes.</p>
@@ -432,7 +432,7 @@ module.exports = [
       "/seed/covers/the-subscription-fatigue-are-we-reaching-the-breaking-point.svg",
   },
   {
-    category: "Technology",
+    category: "Science",
     title: "The Spatial Computing Era: Beyond the Screen",
     content: `<p>For almost fifty years, computing has been something that happens on a rectangle. First a terminal, then a desktop monitor, then a laptop and a phone. We have grown so used to this that it is easy to forget it is a choice. The screen is a window, and everything we do with digital information passes through it. Spatial computing proposes a different arrangement: instead of looking at a window onto a digital world, you place digital content in your own surroundings and interact with it as you would with physical objects.</p>
 <p>The term covers a family of technologies, from augmented reality glasses to mixed reality headsets, and it has moved from research labs into consumer products. Whether it becomes the next major platform or remains a niche is still unclear, but the ideas behind it are worth understanding.</p>
@@ -544,7 +544,7 @@ module.exports = [
     cover: "/seed/covers/the-glucose-revolution-stabilizing-your-energy.svg",
   },
   {
-    category: "Technology",
+    category: "Psychology",
     title: "The Paradox of Choice in the Digital Age",
     content: `<p>Imagine opening a streaming service on a Friday evening. There are thousands of titles, neatly arranged in rows, each tailored to your taste. Forty minutes later, you are still scrolling, and you finally settle for something you half-watch while checking your phone. Or imagine buying a pair of headphones, only to spend two weeks reading reviews and comparing models. When you choose, you are not sure you have chosen well.</p>
 <p>This experience has a name. The psychologist Barry Schwartz described it in his 2004 book as the paradox of choice: more options, which we assume will make us happier and freer, can leave us more anxious, less satisfied and sometimes unable to decide at all. In the digital age, with infinite shelves and endless recommendations, that paradox has become a daily condition.</p>
@@ -582,7 +582,7 @@ module.exports = [
     cover: "/seed/covers/the-paradox-of-choice-in-the-digital-age.svg",
   },
   {
-    category: "Coding",
+    category: "Programming",
     title: "The Death of the Junior Developer?",
     content: `<p>Not long ago, the standard route into software was well understood. You learned the basics, built a few projects, applied for a junior role, and spent your first years doing small tasks, fixing minor bugs and slowly absorbing how a real codebase works. Then, when AI coding assistants became capable of generating functions, tests and even whole features from a short description, a worrying question started to circulate: if a machine can do the work of a beginner, who will hire beginners?</p>
 <p>The fear is understandable, and it is shared by students, bootcamp graduates and some managers. But the answer is more complicated than a simple extinction story.</p>
@@ -615,7 +615,7 @@ module.exports = [
     cover: "/seed/covers/the-death-of-the-junior-developer.svg",
   },
   {
-    category: "Business",
+    category: "Marketing",
     title: "Hyper-Personalization: The New Frontier of Retail",
     content: `<p>Walk into a small neighbourhood shop where the owner knows you, and personalisation comes naturally. They remember what you bought last time, suggest something you might like and set aside a few items for you. For decades, large retailers could only dream of reproducing that experience at scale. Today, with abundant data and machine learning, they are trying. The result is called hyper-personalization, and it is changing how products are recommended, priced and sold.</p>
 <h2>From segments to individuals</h2>
@@ -654,7 +654,7 @@ module.exports = [
     cover: "/seed/covers/hyper-personalization-the-new-frontier-of-retail.svg",
   },
   {
-    category: "Design",
+    category: "Marketing",
     title: "The Psychology of Color in Branding",
     content: `<p>Think of a famous brand and chances are a colour comes to mind before a word does. A certain red on a soft drink can, a particular blue on a social network, the orange of a delivery box. Colour is one of the fastest ways a brand communicates, and companies invest heavily in choosing it. But what does colour actually do to us, and how much of the common wisdom about it is true?</p>
 <p>The subject is surrounded by confident claims, many of which are exaggerated. The honest picture is more interesting: colour matters, but not in the simple, universal way that infographics suggest.</p>
@@ -696,7 +696,7 @@ module.exports = [
     cover: "/seed/covers/the-psychology-of-color-in-branding.svg",
   },
   {
-    category: "Technology",
+    category: "Artificial Intelligence",
     title: "The Rise of Humanoid Robots: Efficiency or Anxiety?",
     content: `<p>Robots have worked in factories for decades, but they have mostly been unglamorous machines: arms bolted to the floor, repeating a single motion with tireless precision. Humanoid robots are a different proposition. They walk on two legs, have hands and are built to operate in spaces designed for people. Several companies are now building them in earnest, and demonstrations of machines carrying boxes or folding clothes have made the idea feel suddenly close. The reaction is a mixture of excitement and unease.</p>
 <h2>Why build a robot in human shape?</h2>
@@ -818,7 +818,7 @@ module.exports = [
       "/seed/covers/the-quiet-quitting-myth-and-the-real-problem-with-engagement.svg",
   },
   {
-    category: "Coding",
+    category: "Blockchain",
     title: "Web3: Beyond the Hype and Into Utility",
     content: `<p>A few years ago, it seemed that Web3 would take over the internet. Cartoon avatars sold for millions, companies rushed to announce blockchain strategies and commentators predicted the end of the big platforms. Then prices collapsed, several high-profile projects failed and the mood changed from euphoria to embarrassment. For many people, the verdict was simple: it was all a bubble.</p>
 <p>The truth is more nuanced. Much of the hype was indeed empty, but underneath it lies a set of technologies that continue to be developed and, in some areas, used. The interesting question for developers is not whether Web3 lives up to the slogans, but which of its ideas solve real problems.</p>
@@ -851,7 +851,7 @@ module.exports = [
     cover: "/seed/covers/web3-beyond-the-hype-and-into-utility.svg",
   },
   {
-    category: "Lifestyle",
+    category: "Mental Health",
     title: "The Joy of Missing Out (JOMO) in a Hyper-Connected Era",
     content: `<p>Most of us know the feeling. Scrolling through a feed late in the evening, you see photographs of a party you were not invited to, a holiday that someone else is taking, a career milestone that someone else has reached. A small pang appears: the fear that life is happening somewhere else and that you are missing it. This is FOMO, the fear of missing out, and it has become one of the defining emotions of the connected age.</p>
 <p>The counterpart is JOMO, the joy of missing out. It is the quiet satisfaction of choosing to stay in, switch off or simply not participate, and of feeling no regret about it.</p>
@@ -891,7 +891,7 @@ module.exports = [
       "/seed/covers/the-joy-of-missing-out-jomo-in-a-hyper-connected-era.svg",
   },
   {
-    category: "Business",
+    category: "Entrepreneurship",
     title: "The Rise of the Fractional Executive",
     content: `<p>For a long time, a company that wanted senior leadership had one option: hire a full-time executive. A chief financial officer, a head of marketing or a chief technology officer came with a large salary, equity and a long-term commitment. That arrangement suits a large organisation, but it is a heavy burden for a small one. A growing number of startups and small businesses are finding another route: the fractional executive, an experienced leader who works for several companies at once, giving each a part of their time.</p>
 <h2>What a fractional executive is</h2>
@@ -931,7 +931,7 @@ module.exports = [
     cover: "/seed/covers/the-rise-of-the-fractional-executive.svg",
   },
   {
-    category: "Technology",
+    category: "Science",
     title: "Neurotech: Can We Type with Our Thoughts?",
     content: `<p>Imagine writing a message without touching a keyboard or speaking a word, simply by thinking the sentence. For most of us this belongs to science fiction. For people with severe paralysis, it is becoming a clinical reality. Brain-computer interfaces, devices that translate neural activity into commands, have advanced rapidly in recent years, and demonstrations of patients controlling cursors, robotic arms and speech synthesisers have made headlines.</p>
 <p>The progress is genuine and moving. It is also easy to overstate. Understanding what the technology can and cannot do requires a look at how it works.</p>
@@ -969,7 +969,7 @@ module.exports = [
     cover: "/seed/covers/neurotech-can-we-type-with-our-thoughts.svg",
   },
   {
-    category: "Lifestyle",
+    category: "Society",
     title: "The 15-Minute City: Reimagining Urban Life",
     content: `<p>Consider how much of your day is spent travelling. The commute to work, the drive to the supermarket, the trip to a doctor or a park. In many cities, nearly every daily errand requires a vehicle and a significant amount of time. The idea of the 15-minute city proposes a simple alternative: arrange the city so that most of what people need for everyday life can be reached within a quarter of an hour on foot or by bicycle.</p>
 <p>It is a straightforward concept that has become surprisingly controversial. Understanding both its appeal and the objections requires looking at what it actually proposes.</p>
@@ -1007,7 +1007,7 @@ module.exports = [
     cover: "/seed/covers/the-15-minute-city-reimagining-urban-life.svg",
   },
   {
-    category: "Coding",
+    category: "DevOps",
     title: "The End of Local Development?",
     content: `<p>For most of the history of programming, development has been a local activity. You install a language and its tools on your own computer, write code in an editor, run it, break it and run it again. The machine on your desk is your workshop. But over the last few years, a different model has gained ground: cloud development environments, in which the editor, the tools and the code all live on a remote server and you access them through a browser or a thin client. A question follows: is the laptop-based workflow coming to an end?</p>
 <h2>What cloud development looks like</h2>
@@ -1038,7 +1038,7 @@ module.exports = [
     cover: "/seed/covers/the-end-of-local-development.svg",
   },
   {
-    category: "Health",
+    category: "Fitness",
     title: "Biohacking: Optimizing the Human Machine",
     content: `<p>Every morning, some people measure their sleep, check their heart rate variability, take a stack of supplements, fast until noon and finish with a cold plunge. They track their blood markers, wear sensors and experiment with their diets. They are called biohackers, and they treat their own bodies as systems to be measured and improved. The movement ranges from sensible habits to extreme experiments, and distinguishing the two is the central challenge.</p>
 <h2>What biohacking is</h2>
@@ -1112,7 +1112,7 @@ module.exports = [
     cover: "/seed/covers/designing-for-neurodiversity.svg",
   },
   {
-    category: "Technology",
+    category: "Programming",
     title: "The Renaissance of Personal Websites",
     content: `<p>In the early days of the web, having a personal website was normal. People built pages about their hobbies, their families, their favourite bands, often clumsy, often wonderful, always their own. Then social networks arrived and offered something easier: a profile that needed no design skills, no hosting and no maintenance. For a decade, it seemed that the personal homepage was a relic, replaced by accounts on platforms owned by someone else.</p>
 <p>Now something interesting is happening. A growing number of writers, developers, designers and curious people are building their own sites again. Call it a renaissance, or simply a correction.</p>
@@ -1193,7 +1193,7 @@ module.exports = [
     cover: "/seed/covers/the-power-of-introverted-leadership.svg",
   },
   {
-    category: "Coding",
+    category: "Programming",
     title: "Why Documentation is the Most Important Code You Write",
     content: `<p>Every developer has had this experience. You open a project you did not write, or one you wrote a year ago, and cannot work out how it fits together. There is no explanation of how to run it, why it was designed this way or what the strange function in the middle does. You spend hours reading, guessing and breaking things. The code works, in some sense. But the knowledge that makes it usable has vanished.</p>
 <p>Documentation is the remedy, and it is routinely neglected. It is often treated as a chore done at the end, if at all. Yet in a project that lasts, it may be the most valuable thing you produce.</p>
@@ -1273,7 +1273,7 @@ module.exports = [
     cover: "/seed/covers/the-philosophy-of-the-staycation.svg",
   },
   {
-    category: "Technology",
+    category: "Environment",
     title: "The Carbon Footprint of AI",
     content: `<p>When we ask a chatbot a question or generate an image, it feels weightless. A few words go out, an answer comes back, and nothing seems to be consumed. But behind the screen lies a very physical infrastructure: buildings full of specialised chips, drawing electricity around the clock and generating heat that must be removed. As artificial intelligence spreads into search engines, offices and phones, its environmental cost has become a serious subject, and an unusually hard one to measure.</p>
 <h2>Where the energy goes</h2>
@@ -1310,7 +1310,7 @@ module.exports = [
     cover: "/seed/covers/the-carbon-footprint-of-ai.svg",
   },
   {
-    category: "Lifestyle",
+    category: "Relationships",
     title: "The Lost Art of Deep Conversation",
     content: `<p>Think of the last conversation that stayed with you. Not the polite exchange at a checkout or the quick update in a group chat, but one in which time seemed to disappear, in which you said something you had never put into words and heard something that changed how you saw a question. For many people, such conversations are rarer than they used to be. We are surrounded by communication, yet often feel that little of it goes beneath the surface.</p>
 <h2>What makes a conversation deep</h2>
@@ -1350,7 +1350,7 @@ module.exports = [
     cover: "/seed/covers/the-lost-art-of-deep-conversation.svg",
   },
   {
-    category: "Business",
+    category: "Productivity",
     title: "Why Generalists Will Rule the Future",
     content: `<p>From an early age, we are told to specialise. Choose a subject, then a field, then a niche, and become the person who knows the most about it. The advice has a long history and a good deal of logic. In a world of growing complexity, deep expertise is valuable. But another type of professional is gaining attention: the generalist, someone with a broad range of skills and interests who can connect ideas across fields. As technology reshapes work, there is a serious case that generalists are better placed than ever.</p>
 <h2>Specialist and generalist</h2>
@@ -1391,7 +1391,7 @@ module.exports = [
     cover: "/seed/covers/why-generalists-will-rule-the-future.svg",
   },
   {
-    category: "Coding",
+    category: "Artificial Intelligence",
     title: "The Ethics of Open Source in the AI Era",
     content: `<p>Open source software built much of the modern internet. Operating systems, databases, web servers and programming languages were developed in public, shared freely and improved by thousands of contributors. The model rests on a simple bargain: anyone can use, study, modify and share the code, usually in exchange for respecting a licence. Artificial intelligence has shaken this bargain. It raises new questions about what "open" means, who benefits and who bears the costs.</p>
 <h2>What open source promises</h2>
@@ -1431,7 +1431,7 @@ module.exports = [
     cover: "/seed/covers/the-ethics-of-open-source-in-the-ai-era.svg",
   },
   {
-    category: "Health",
+    category: "Mental Health",
     title: "Digital Detox: The Science of Unplugging",
     content: `<p>It starts innocently. You pick up your phone to check the time and find yourself, twenty minutes later, deep in a feed you did not intend to open. Notifications interrupt dinner, emails follow you into the evening and the first and last thing you see each day is a screen. Many people respond to this with a resolution: a digital detox, a period of deliberately stepping away from devices. But does it work? And if so, how?</p>
 <h2>The problem it tries to solve</h2>
@@ -1507,7 +1507,7 @@ module.exports = [
     cover: "/seed/covers/the-return-of-skeuomorphism-why-we-crave-texture.svg",
   },
   {
-    category: "Technology",
+    category: "Artificial Intelligence",
     title: "The Rise of Personal AI Agents",
     content: `<p>For years, digital assistants answered simple questions and set timers. The latest generation promises something more ambitious: software that does not just respond but acts. Ask it to book a trip, reconcile your expenses or find the best supplier for a part, and it plans the steps, uses tools, checks results and returns when the job is done. These systems are called AI agents, and they are moving from demonstrations to products. Understanding what they can really do, and what could go wrong, is becoming a practical matter.</p>
 <h2>What an agent is</h2>
@@ -1589,7 +1589,7 @@ module.exports = [
     cover: "/seed/covers/the-b-corp-movement-profit-with-purpose.svg",
   },
   {
-    category: "Coding",
+    category: "Education",
     title: "The Importance of Soft Skills for Engineers",
     content: `<p>Ask engineers what makes a good colleague and they will rarely start with technical brilliance. They will talk about someone who explains things clearly, takes feedback without defensiveness, helps others and keeps a project moving when things get tense. These qualities are often called soft skills, a name that undersells them. In practice, they frequently determine how far a technically strong engineer can go.</p>
 <h2>Why "soft" is a misleading word</h2>
@@ -1629,7 +1629,7 @@ module.exports = [
     cover: "/seed/covers/the-importance-of-soft-skills-for-engineers.svg",
   },
   {
-    category: "Self Improvement",
+    category: "Productivity",
     title: "The Power of Incremental Progress",
     content: `<p>We are fascinated by dramatic change: the overnight transformation, the sudden breakthrough, the before-and-after photograph. These stories are compelling, but they paint a distorted picture of how most meaningful improvement happens. Learning a language, getting fit, writing a book or building a business almost always unfolds through small, unremarkable steps, repeated over a long time. Understanding why incremental progress works, and how to sustain it, is one of the most practical lessons in self-improvement.</p>
 <h2>The arithmetic of small gains</h2>
@@ -1663,7 +1663,7 @@ module.exports = [
     cover: "/seed/covers/the-power-of-incremental-progress.svg",
   },
   {
-    category: "Technology",
+    category: "Science",
     title: "The Reality of Quantum Supremacy",
     content: `<p>In October 2019, a team at Google announced that its quantum processor had performed a calculation in a few minutes that, they claimed, would take the most powerful supercomputer thousands of years. The paper described the result as quantum supremacy, the moment when a quantum computer does something no classical machine can feasibly do. The headlines were dramatic. Within days, rival researchers disputed the numbers, and the debate that followed has taught us a great deal about what the term does and does not mean.</p>
 <h2>A quick primer</h2>
@@ -1702,7 +1702,7 @@ module.exports = [
     cover: "/seed/covers/the-reality-of-quantum-supremacy.svg",
   },
   {
-    category: "Lifestyle",
+    category: "Productivity",
     title: "Digital Minimalism: Decluttering Your Virtual Life",
     content: `<p>Most of us have, at some point, cleared out a wardrobe or a garage and felt an unexpected sense of relief. Physical clutter weighs on us. Digital clutter does too, though it is easier to ignore, because it does not take up visible space. Thousands of unread emails, hundreds of apps, photographs in the tens of thousands, tabs that never close, notifications that never stop: together they form an invisible pile that costs us attention every day.</p>
 <p>Digital minimalism is the practice of dealing with it, deliberately and thoughtfully. The computer scientist Cal Newport popularised the term, describing it as a philosophy of technology use in which you focus your time on a small number of carefully chosen activities that strongly support the things you value, and happily miss out on everything else.</p>
@@ -1747,7 +1747,7 @@ module.exports = [
     cover: "/seed/covers/digital-minimalism-decluttering-your-virtual-life.svg",
   },
   {
-    category: "Business",
+    category: "Entrepreneurship",
     title: "The Solopreneur Era: Building a One-Person Business",
     content: `<p>Not long ago, starting a business meant raising money, renting premises and hiring staff. Today, a single person with a laptop can design a product, build a website, take payments, handle customer support and market to a global audience, all with inexpensive software and a few hours a day. This has given rise to the solopreneur: someone who runs a business alone, by choice, with no plan to build a large company. For a growing number of people, it is an appealing alternative to both employment and the startup treadmill.</p>
 <h2>What sets a solopreneur apart</h2>
@@ -1787,7 +1787,7 @@ module.exports = [
       "/seed/covers/the-solopreneur-era-building-a-one-person-business.svg",
   },
   {
-    category: "Coding",
+    category: "Programming",
     title: "Functional Programming: Why It's Making a Comeback",
     content: `<p>Functional programming is almost as old as programming itself. Its mathematical roots go back to the 1930s, and languages built around it, such as Lisp, appeared in the 1950s. For decades it lived mainly in universities and in specialised industries, while the mainstream was dominated by imperative and object-oriented styles. Today, however, its ideas are turning up everywhere: in JavaScript code, in popular frameworks, in new languages and in the way large systems are designed. Something about this old approach fits the problems of the present.</p>
 <h2>The core ideas</h2>
@@ -1827,7 +1827,7 @@ module.exports = [
     cover: "/seed/covers/functional-programming-why-it-s-making-a-comeback.svg",
   },
   {
-    category: "Health",
+    category: "Mental Health",
     title: "The Loneliness Epidemic in a Connected World",
     content: `<p>We have never been so connected. A person can message a friend on another continent in a second, video call a relative from a train and follow the lives of hundreds of acquaintances in a feed. And yet surveys in many countries report that substantial numbers of people feel lonely, and that loneliness is more common among young adults than many expected. In 2023, the United States Surgeon General issued an advisory describing loneliness and isolation as an epidemic, and the World Health Organization launched a commission on social connection. The paradox is striking: how can we be so connected and so alone?</p>
 <h2>Loneliness is not the same as being alone</h2>
