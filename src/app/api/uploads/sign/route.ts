@@ -1,8 +1,8 @@
 import { createHash } from "node:crypto";
 import { NextResponse } from "next/server";
 import { auth } from "@/auth";
+import { CLOUDINARY_FOLDER as FOLDER } from "@/lib/cloudinary";
 
-const FOLDER = "Thread Blog";
 const ALLOWED_FORMATS = "jpg,jpeg,png,webp";
 const TRANSFORMATION = "c_limit,w_2000,h_2000";
 
