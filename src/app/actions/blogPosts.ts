@@ -10,6 +10,7 @@ import { Author } from "@/models/Author";
 import { BlogPost } from "@/models/BlogPost";
 import { Comment } from "@/models/Comment";
 import { calculateReadTime } from "@/lib/readingTime";
+import { deleteCloudinaryImage } from "@/lib/cloudinary";
 
 export type BlogPostActionResult = {
   error?: string;
@@ -73,6 +74,14 @@ function validateInput(data: BlogPostInput, currentCover?: string) {
   };
 }
 
+async function deleteCoverIfUnused(cover: string, excludeId: Types.ObjectId) {
+  const stillUsed = await BlogPost.exists({
+    cover,
+    _id: { $ne: excludeId },
+  });
+  if (!stillUsed) await deleteCloudinaryImage(cover);
+}
+
 export async function createBlogPostAction(
   data: BlogPostInput,
 ): Promise<BlogPostActionResult> {
@@ -119,8 +128,13 @@ export async function updateBlogPostAction(
   const checked = validateInput(data, post.cover);
   if ("error" in checked) return { error: checked.error };
 
+  const previousCover = post.cover;
   post.set(checked.values);
   await post.save();
+
+  if (previousCover !== checked.values.cover) {
+    await deleteCoverIfUnused(previousCover, post._id);
+  }
 
   revalidatePath("/");
   revalidatePath(`/detailsArticlePage/${id}`);
@@ -151,6 +165,7 @@ export async function deleteBlogPostAction(
       { _id: session.user.id },
       { $pull: { blogPosts: post._id } },
     ),
+    deleteCoverIfUnused(post.cover, post._id),
   ]);
 
   revalidatePath("/");
