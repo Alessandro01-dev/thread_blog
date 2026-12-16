@@ -3,12 +3,16 @@
 import { useState, useTransition } from "react";
 import type { FormEvent } from "react";
 import dynamic from "next/dynamic";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import Select from "react-select";
 import { useDropzone } from "react-dropzone";
 import toast from "react-hot-toast";
 import "react-quill-new/dist/quill.snow.css";
-import { createBlogPostAction } from "@/app/actions/blogPosts";
+import {
+  createBlogPostAction,
+  updateBlogPostAction,
+} from "@/app/actions/blogPosts";
 import { CATEGORIES } from "@/lib/categories";
 import { MAX_COVER_SIZE, uploadCover } from "@/lib/uploadCover";
 
@@ -17,15 +21,31 @@ const ReactQuill = dynamic(() => import("react-quill-new"), {
   loading: () => <div className="form-control quill-placeholder" />,
 });
 
-export default function NewArticleForm() {
+type CoverMode = "file" | "url" | "keep";
+
+type InitialArticle = {
+  id: string;
+  title: string;
+  cover: string;
+  category: string;
+  content: string;
+};
+
+export default function NewArticleForm({
+  initial,
+}: {
+  initial?: InitialArticle;
+}) {
   const router = useRouter();
 
-  const [title, setTitle] = useState("");
-  const [coverMode, setCoverMode] = useState<"file" | "url">("file");
+  const [title, setTitle] = useState(initial?.title ?? "");
+  const [coverMode, setCoverMode] = useState<CoverMode>(
+    initial ? "keep" : "file",
+  );
   const [coverUrl, setCoverUrl] = useState("");
   const [file, setFile] = useState<File | null>(null);
-  const [category, setCategory] = useState("");
-  const [content, setContent] = useState("");
+  const [category, setCategory] = useState(initial?.category ?? "");
+  const [content, setContent] = useState(initial?.content ?? "");
   const [error, setError] = useState<string | null>(null);
   const [isUploading, setIsUploading] = useState(false);
   const [isPending, startTransition] = useTransition();
@@ -41,10 +61,10 @@ export default function NewArticleForm() {
     onDropRejected: () => setError("Use a JPG, PNG or WebP image up to 5 MB"),
   });
 
-  const switchCoverMode = (mode: "file" | "url") => {
+  const switchCoverMode = (mode: CoverMode) => {
     setCoverMode(mode);
-    if (mode === "file") setCoverUrl("");
-    if (mode === "url") setFile(null);
+    if (mode !== "url") setCoverUrl("");
+    if (mode !== "file") setFile(null);
   };
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
@@ -57,7 +77,7 @@ export default function NewArticleForm() {
     }
 
     startTransition(async () => {
-      let cover = coverUrl;
+      let cover = coverMode === "keep" ? (initial?.cover ?? "") : coverUrl;
 
       if (coverMode === "file") {
         if (!file) {
@@ -75,20 +95,24 @@ export default function NewArticleForm() {
         }
       }
 
-      const result = await createBlogPostAction({
-        title,
-        cover,
-        category,
-        content,
-      });
+      const data = { title, cover, category, content };
+      const result = initial
+        ? await updateBlogPostAction(initial.id, data)
+        : await createBlogPostAction(data);
 
       if (result.error) {
         setError(result.error);
         return;
       }
 
-      toast.success("Blog post created successfully!");
-      router.push("/");
+      if (initial) {
+        toast.success("Blog post updated successfully!");
+        router.push(`/detailsArticlePage/${initial.id}`);
+        router.refresh();
+      } else {
+        toast.success("Blog post created successfully!");
+        router.push("/");
+      }
     });
   };
 
@@ -117,6 +141,18 @@ export default function NewArticleForm() {
               <div className="d-flex justify-content-between align-items-center mb-2">
                 <span className="form-label m-0">Cover image</span>
                 <div className="d-flex gap-2">
+                  {initial && (
+                    <>
+                      <button
+                        type="button"
+                        className={`btn btn-link p-0 ${coverMode === "keep" ? "text-decoration-underline text-body" : "text-body-secondary"}`}
+                        onClick={() => switchCoverMode("keep")}
+                      >
+                        Keep current
+                      </button>
+                      <span>|</span>
+                    </>
+                  )}
                   <button
                     type="button"
                     className={`btn btn-link p-0 ${coverMode === "file" ? "text-decoration-underline text-body" : "text-body-secondary"}`}
@@ -135,7 +171,15 @@ export default function NewArticleForm() {
                 </div>
               </div>
 
-              {coverMode === "url" ? (
+              {coverMode === "keep" && initial ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  className="img-thumbnail"
+                  style={{ maxHeight: 160 }}
+                  src={initial.cover}
+                  alt="current cover"
+                />
+              ) : coverMode === "url" ? (
                 <input
                   className="form-control"
                   type="url"
@@ -204,12 +248,26 @@ export default function NewArticleForm() {
               {isPending ? (
                 <>
                   <span className="spinner-border spinner-border-sm me-2" />
-                  {isUploading ? "Uploading image..." : "Creating post..."}
+                  {isUploading
+                    ? "Uploading image..."
+                    : initial
+                      ? "Saving changes..."
+                      : "Creating post..."}
                 </>
+              ) : initial ? (
+                "Save changes"
               ) : (
                 "Create Post"
               )}
             </button>
+            {initial && (
+              <Link
+                href={`/detailsArticlePage/${initial.id}`}
+                className="btn btn-outline-dark w-100 mt-2"
+              >
+                Cancel
+              </Link>
+            )}
           </form>
         </div>
       </div>

@@ -4,6 +4,7 @@ import { getBlogPostComments, type CurrentUser } from "@/lib/comments";
 import { sanitizeArticleHtml } from "@/lib/sanitize";
 import DetailsArticleInfoCard from "./DetailsArticleInfoCard";
 import CommentArea from "./CommentArea";
+import ArticleOwnerActions from "./ArticleOwnerActions";
 
 const COMMENTS_PAGE_SIZE = 2;
 
@@ -25,10 +26,13 @@ export default async function DetailsArticle({
       }
     : null;
 
+  const isOwner = Boolean(currentUser?.id) && currentUser?.id === post.authorId;
+
   return (
     <div className="container py-5 text-center">
       <div className="row">
         <div className="col">
+          {isOwner && <ArticleOwnerActions postId={post.id} />}
           <h1 className="my-5">{post.title}</h1>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
