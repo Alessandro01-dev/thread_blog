@@ -97,9 +97,11 @@ export type BlogPostDetails = {
   id: string;
   title: string;
   cover: string;
+  category: string;
   content: string;
   readTime: { value: number; unit: string };
   createdAt: string;
+  authorId: string;
   author: { name: string; surname: string; avatar: string };
 };
 
@@ -115,6 +117,7 @@ export const getBlogPostById = cache(
     if (!doc) return null;
 
     const author = doc.author as unknown as {
+      _id: string;
       name: string;
       surname: string;
       avatar: string;
@@ -125,12 +128,14 @@ export const getBlogPostById = cache(
       id: String(doc._id),
       title: doc.title,
       cover: doc.cover,
+      category: doc.category,
       content: doc.content,
       readTime: {
         value: doc.readTime?.value ?? 0,
         unit: doc.readTime?.unit ?? "minutes",
       },
       createdAt: new Date(createdAt).toISOString(),
+      authorId: author ? String(author._id) : "",
       author: {
         name: author?.name ?? "Unknown",
         surname: author?.surname ?? "",

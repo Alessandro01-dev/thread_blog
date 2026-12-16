@@ -154,6 +154,7 @@
 /* article details */
 .article-content {
   text-align: start;
+  overflow-wrap: anywhere;
 }
 
 .article-content img {
