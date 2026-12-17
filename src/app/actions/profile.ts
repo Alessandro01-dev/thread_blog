@@ -3,7 +3,6 @@
 import { revalidatePath } from "next/cache";
 import { auth } from "@/auth";
 import { getCloudinaryPublicId } from "@/lib/cloudinary";
-import { GUEST_EMAIL } from "@/lib/guest";
 import { deleteImageIfUnused } from "@/lib/imageCleanup";
 import { connectToDatabase } from "@/lib/mongodb";
 import { Author } from "@/models/Author";
@@ -46,9 +45,6 @@ export async function updateProfileAction(data: {
       error: "Please enter a valid name and surname (max 50 characters)",
     };
   }
-
-  if (author.email === GUEST_EMAIL)
-    return { error: "The guest account cannot be edited" };
 
   let previousAvatar: string | undefined;
   if (avatar !== undefined) {

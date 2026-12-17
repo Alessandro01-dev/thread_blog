@@ -39,3 +39,9 @@ test("OAuth errors are explained on the login page", async ({ page }) => {
     page.getByText("Could not sign in. Please try again."),
   ).toBeVisible();
 });
+
+test("seeded demo accounts cannot be used to sign in", async ({ page }) => {
+  await page.goto("/login");
+  await logIn(page, "alex.rivers@example.com", "password123");
+  await expect(page.locator(".alert-danger")).toBeVisible();
+});
