@@ -38,6 +38,16 @@ export async function guestLoginAction(): Promise<ActionResult> {
   return credentialsSignIn(GUEST_EMAIL, "password123");
 }
 
+export async function oauthLoginAction(
+  provider: string,
+): Promise<ActionResult> {
+  if (provider !== "github" && provider !== "google") {
+    return { error: "Unsupported provider" };
+  }
+  await signIn(provider, { redirectTo: "/" });
+  return {};
+}
+
 export async function signupAction(data: {
   name: string;
   surname: string;

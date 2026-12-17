@@ -41,7 +41,13 @@ export default function Avatar({
   if (src) {
     return (
       // eslint-disable-next-line @next/next/no-img-element
-      <img className="avatar" src={src} alt="" style={style} />
+      <img
+        className="avatar"
+        src={src}
+        alt=""
+        style={style}
+        referrerPolicy="no-referrer"
+      />
     );
   }
 

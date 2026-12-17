@@ -27,7 +27,6 @@ export async function updateProfileAction(data: {
     typeof name !== "string" ||
     typeof surname !== "string" ||
     !name.trim() ||
-    !surname.trim() ||
     name.trim().length > MAX_NAME_LENGTH ||
     surname.trim().length > MAX_NAME_LENGTH
   ) {
@@ -40,6 +39,13 @@ export async function updateProfileAction(data: {
 
   const author = await Author.findById(session.user.id);
   if (!author) return { error: "Your account no longer exists" };
+
+  const isOAuthAccount = Boolean(author.googleId || author.githubId);
+  if (!surname.trim() && !isOAuthAccount) {
+    return {
+      error: "Please enter a valid name and surname (max 50 characters)",
+    };
+  }
 
   if (author.email === GUEST_EMAIL)
     return { error: "The guest account cannot be edited" };
