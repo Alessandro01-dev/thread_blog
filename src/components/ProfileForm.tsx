@@ -12,11 +12,9 @@ type Initial = { name: string; surname: string; email: string; avatar: string };
 
 export default function ProfileForm({
   initial,
-  readOnly,
   surnameOptional = false,
 }: {
   initial: Initial;
-  readOnly: boolean;
   surnameOptional?: boolean;
 }) {
   const router = useRouter();
@@ -105,46 +103,37 @@ export default function ProfileForm({
       <div className="auth-container">
         <h1 className="h3 mb-4">Your profile</h1>
 
-        {readOnly && (
-          <div className="alert alert-info" role="status">
-            You are using the shared guest account, so its profile cannot be
-            edited. Create your own account to customize yours.
-          </div>
-        )}
-
         <form onSubmit={handleSubmit}>
           <div className="d-flex align-items-center gap-3 mb-4">
             <div style={{ width: 96, height: 96 }}>
               <Avatar name={`${name} ${surname}`} src={shownAvatar} />
             </div>
-            {!readOnly && (
-              <div className="d-flex flex-column gap-2">
-                <input
-                  ref={fileInput}
-                  type="file"
-                  accept="image/jpeg,image/png,image/webp"
-                  className="d-none"
-                  aria-label="Profile picture file"
-                  onChange={handleFile}
-                />
+            <div className="d-flex flex-column gap-2">
+              <input
+                ref={fileInput}
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                className="d-none"
+                aria-label="Profile picture file"
+                onChange={handleFile}
+              />
+              <button
+                type="button"
+                className="btn btn-outline-dark btn-sm"
+                onClick={() => fileInput.current?.click()}
+              >
+                Change photo
+              </button>
+              {shownAvatar && (
                 <button
                   type="button"
-                  className="btn btn-outline-dark btn-sm"
-                  onClick={() => fileInput.current?.click()}
+                  className="btn btn-outline-danger btn-sm"
+                  onClick={handleRemove}
                 >
-                  Change photo
+                  Remove photo
                 </button>
-                {shownAvatar && (
-                  <button
-                    type="button"
-                    className="btn btn-outline-danger btn-sm"
-                    onClick={handleRemove}
-                  >
-                    Remove photo
-                  </button>
-                )}
-              </div>
-            )}
+              )}
+            </div>
           </div>
 
           <div className="mb-3">
@@ -158,7 +147,6 @@ export default function ProfileForm({
               value={name}
               onChange={(e) => setName(e.target.value)}
               maxLength={50}
-              disabled={readOnly}
               required
             />
           </div>
@@ -174,7 +162,6 @@ export default function ProfileForm({
               value={surname}
               onChange={(e) => setSurname(e.target.value)}
               maxLength={50}
-              disabled={readOnly}
               required={!surnameOptional}
             />
           </div>
@@ -199,22 +186,20 @@ export default function ProfileForm({
             </div>
           )}
 
-          {!readOnly && (
-            <button
-              type="submit"
-              className="btn btn-dark w-100"
-              disabled={isPending}
-            >
-              {isPending ? (
-                <>
-                  <span className="spinner-border spinner-border-sm me-2" />
-                  {isUploading ? "Uploading image..." : "Saving changes..."}
-                </>
-              ) : (
-                "Save changes"
-              )}
-            </button>
-          )}
+          <button
+            type="submit"
+            className="btn btn-dark w-100"
+            disabled={isPending}
+          >
+            {isPending ? (
+              <>
+                <span className="spinner-border spinner-border-sm me-2" />
+                {isUploading ? "Uploading image..." : "Saving changes..."}
+              </>
+            ) : (
+              "Save changes"
+            )}
+          </button>
         </form>
       </div>
     </div>

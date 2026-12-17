@@ -3,7 +3,6 @@
 import { AuthError } from "next-auth";
 import bcrypt from "bcryptjs";
 import { signIn, signOut } from "@/auth";
-import { GUEST_EMAIL } from "@/lib/guest";
 import { connectToDatabase } from "@/lib/mongodb";
 import { Author } from "@/models/Author";
 
@@ -32,10 +31,6 @@ export async function loginAction(data: {
     return { error: INVALID_CREDENTIALS };
   }
   return credentialsSignIn(data.email.trim(), data.password);
-}
-
-export async function guestLoginAction(): Promise<ActionResult> {
-  return credentialsSignIn(GUEST_EMAIL, "password123");
 }
 
 export async function oauthLoginAction(

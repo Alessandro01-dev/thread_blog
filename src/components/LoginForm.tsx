@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from "react";
 import type { ChangeEvent, FormEvent } from "react";
-import { guestLoginAction, loginAction } from "@/app/actions/auth";
+import { loginAction } from "@/app/actions/auth";
 
 export default function LoginForm() {
   const [form, setForm] = useState({ email: "", password: "" });
@@ -19,13 +19,6 @@ export default function LoginForm() {
     e.preventDefault();
     startTransition(async () => {
       const result = await loginAction(form);
-      if (result?.error) setError(result.error);
-    });
-  };
-
-  const handleGuestLogin = () => {
-    startTransition(async () => {
-      const result = await guestLoginAction();
       if (result?.error) setError(result.error);
     });
   };
@@ -80,23 +73,6 @@ export default function LoginForm() {
           "Log in"
         )}
       </button>
-
-      <div className="text-center mt-3">
-        <div className="d-flex align-items-center mb-2">
-          <hr className="flex-grow-1 text-body-secondary" />
-          <span className="mx-2 small text-body-secondary">OR</span>
-          <hr className="flex-grow-1 text-body-secondary" />
-        </div>
-
-        <button
-          type="button"
-          className="btn btn-outline-dark btn-sm w-100 py-2 fw-bold"
-          onClick={handleGuestLogin}
-          disabled={isPending}
-        >
-          Login as Guest
-        </button>
-      </div>
     </form>
   );
 }

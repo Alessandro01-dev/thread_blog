@@ -1,4 +1,5 @@
 const readline = require("node:readline/promises");
+const { randomBytes } = require("node:crypto");
 const mongoose = require("mongoose");
 const bcrypt = require("bcryptjs");
 const { Author, BlogPost, Comment } = require("./models");
@@ -60,9 +61,7 @@ const seedDB = async () => {
     const authorsWithHashedPasswords = await Promise.all(
       authorsData.map(async (author) => ({
         ...author,
-        password: author.password
-          ? await bcrypt.hash(author.password, 10)
-          : author.password,
+        password: await bcrypt.hash(randomBytes(32).toString("hex"), 10),
       })),
     );
 
