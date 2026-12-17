@@ -17,3 +17,25 @@ test("user can sign up, log in and reach protected page", async ({ page }) => {
   await page.goto("/newArticlePage");
   await expect(page).toHaveURL("/newArticlePage");
 });
+
+test("login page offers GitHub and Google sign-in", async ({ page }) => {
+  await page.goto("/login");
+  await expect(
+    page.getByRole("button", { name: "Continue with GitHub" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Continue with Google" }),
+  ).toBeVisible();
+});
+
+test("OAuth errors are explained on the login page", async ({ page }) => {
+  await page.goto("/login?error=EmailInUse");
+  await expect(
+    page.getByText(/already registered with a password/),
+  ).toBeVisible();
+
+  await page.goto("/login?error=AccessDenied");
+  await expect(
+    page.getByText("Could not sign in. Please try again."),
+  ).toBeVisible();
+});

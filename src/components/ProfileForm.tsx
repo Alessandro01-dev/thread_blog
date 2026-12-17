@@ -13,9 +13,11 @@ type Initial = { name: string; surname: string; email: string; avatar: string };
 export default function ProfileForm({
   initial,
   readOnly,
+  surnameOptional = false,
 }: {
   initial: Initial;
   readOnly: boolean;
+  surnameOptional?: boolean;
 }) {
   const router = useRouter();
   const fileInput = useRef<HTMLInputElement>(null);
@@ -173,7 +175,7 @@ export default function ProfileForm({
               onChange={(e) => setSurname(e.target.value)}
               maxLength={50}
               disabled={readOnly}
-              required
+              required={!surnameOptional}
             />
           </div>
 

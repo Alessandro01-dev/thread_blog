@@ -9,7 +9,13 @@ import {
 const authorSchema = new Schema(
   {
     name: { type: String, required: true },
-    surname: { type: String, required: true },
+    surname: {
+      type: String,
+      default: "",
+      required: function (this: { googleId?: string; githubId?: string }) {
+        return !this.googleId && !this.githubId;
+      },
+    },
     email: { type: String, required: true, unique: true },
     password: {
       type: String,
