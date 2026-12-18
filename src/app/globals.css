@@ -220,6 +220,35 @@
   }
 }
 
+/* favorites */
+.favorite-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--bs-secondary-color);
+  transition:
+    color 0.15s ease-in-out,
+    background-color 0.15s ease-in-out;
+}
+
+.favorite-button:hover:not(:disabled) {
+  color: var(--bs-emphasis-color);
+  background-color: var(--app-hover-overlay);
+}
+
+.favorite-button.is-favorite {
+  color: var(--app-accent);
+}
+
+.favorite-button:focus-visible {
+  outline: 2px solid var(--app-accent);
+  outline-offset: 2px;
+}
+
 /* pagination */
 .custom-pagination {
   --bs-pagination-color: var(--app-accent);

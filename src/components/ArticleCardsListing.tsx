@@ -1,5 +1,10 @@
 import Link from "next/link";
-import { getBlogCategories, getBlogPosts } from "@/lib/blogPosts";
+import { auth } from "@/auth";
+import {
+  getBlogCategories,
+  getBlogPosts,
+  getFavoriteIds,
+} from "@/lib/blogPosts";
 import ArticleFilters from "./ArticleFilters";
 import SingleArticleCard from "./SingleArticleCard";
 import CardsListingPagination from "./CardsListingPagination";
@@ -15,7 +20,12 @@ export default async function ArticleCardsListing({
   query: string;
   category: string;
 }) {
-  const categories = await getBlogCategories();
+  const session = await auth();
+  const userId = session?.user?.id;
+  const [categories, favoriteIds] = await Promise.all([
+    getBlogCategories(),
+    getFavoriteIds(userId),
+  ]);
   const activeCategory = categories.includes(category) ? category : "";
   const hasFilters = Boolean(query || activeCategory);
 
@@ -44,7 +54,12 @@ export default async function ArticleCardsListing({
           </p>
           <div className="article-list">
             {blogPosts.map((post) => (
-              <SingleArticleCard key={post.id} post={post} />
+              <SingleArticleCard
+                key={post.id}
+                post={post}
+                isLoggedIn={Boolean(userId)}
+                isFavorite={favoriteIds.includes(post.id)}
+              />
             ))}
           </div>
           <CardsListingPagination

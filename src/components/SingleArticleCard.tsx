@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { BlogPostCard } from "@/lib/blogPosts";
 import Avatar from "./Avatar";
+import FavoriteButton from "./FavoriteButton";
 
 const UNIT_LABELS: Record<string, string> = {
   seconds: "sec",
@@ -17,7 +18,15 @@ function formatDate(iso: string) {
   });
 }
 
-export default function SingleArticleCard({ post }: { post: BlogPostCard }) {
+export default function SingleArticleCard({
+  post,
+  isFavorite,
+  isLoggedIn,
+}: {
+  post: BlogPostCard;
+  isFavorite: boolean;
+  isLoggedIn: boolean;
+}) {
   const authorName = `${post.author.name} ${post.author.surname}`.trim();
   const { value, unit } = post.readTime;
 
@@ -49,7 +58,13 @@ export default function SingleArticleCard({ post }: { post: BlogPostCard }) {
           <span>
             {value} {UNIT_LABELS[unit] ?? unit} read
           </span>
-          <div className="article-card-actions" />
+          <div className="article-card-actions">
+            <FavoriteButton
+              blogPostId={post.id}
+              initialIsFavorite={isFavorite}
+              isLoggedIn={isLoggedIn}
+            />
+          </div>
         </div>
       </div>
 

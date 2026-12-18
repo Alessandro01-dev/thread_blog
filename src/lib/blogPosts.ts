@@ -1,9 +1,9 @@
 import { cache } from "react";
-import { isValidObjectId } from "mongoose";
+import { Types, isValidObjectId } from "mongoose";
 import { connectToDatabase } from "@/lib/mongodb";
 import { BlogPost } from "@/models/BlogPost";
 import { createExcerpt } from "@/lib/excerpt";
-import "@/models/Author";
+import { Author } from "@/models/Author";
 
 export type BlogPostCard = {
   id: string;
@@ -17,6 +17,39 @@ export type BlogPostCard = {
 };
 
 export type BlogPostFilters = { query?: string; category?: string };
+
+const CARD_FIELDS = "title cover category readTime createdAt content author";
+
+type CardSource = {
+  _id: unknown;
+  title: string;
+  cover: string;
+  category: string;
+  content?: string;
+  readTime?: { value?: number; unit?: string } | null;
+  createdAt: Date;
+  author: { name: string; surname?: string; avatar?: string } | null;
+};
+
+function toBlogPostCard(doc: CardSource): BlogPostCard {
+  return {
+    id: String(doc._id),
+    title: doc.title,
+    cover: doc.cover,
+    category: doc.category,
+    excerpt: createExcerpt(doc.content ?? ""),
+    readTime: {
+      value: doc.readTime?.value ?? 0,
+      unit: doc.readTime?.unit ?? "minutes",
+    },
+    createdAt: new Date(doc.createdAt).toISOString(),
+    author: {
+      name: doc.author?.name ?? "Unknown",
+      surname: doc.author?.surname ?? "",
+      avatar: doc.author?.avatar ?? "",
+    },
+  };
+}
 
 function escapeRegExp(value: string) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -66,37 +99,15 @@ export async function getBlogPosts(
       .sort({ createdAt: -1, _id: -1 })
       .skip((page - 1) * pageSize)
       .limit(pageSize)
-      .select("title cover category readTime createdAt content author")
+      .select(CARD_FIELDS)
       .populate("author", "name surname avatar")
       .lean(),
     BlogPost.countDocuments(filter),
   ]);
 
-  const blogPosts: BlogPostCard[] = docs.map((doc) => {
-    const author = doc.author as unknown as {
-      name: string;
-      surname: string;
-      avatar: string;
-    } | null;
-    const createdAt = (doc as unknown as { createdAt: Date }).createdAt;
-    return {
-      id: String(doc._id),
-      title: doc.title,
-      cover: doc.cover,
-      category: doc.category,
-      excerpt: createExcerpt(doc.content ?? ""),
-      readTime: {
-        value: doc.readTime?.value ?? 0,
-        unit: doc.readTime?.unit ?? "minutes",
-      },
-      createdAt: new Date(createdAt).toISOString(),
-      author: {
-        name: author?.name ?? "Unknown",
-        surname: author?.surname ?? "",
-        avatar: author?.avatar ?? "",
-      },
-    };
-  });
+  const blogPosts = docs.map((doc) =>
+    toBlogPostCard(doc as unknown as CardSource),
+  );
 
   return {
     page,
@@ -158,3 +169,60 @@ export const getBlogPostById = cache(
     };
   },
 );
+
+export async function getFavoriteIds(
+  authorId: string | null | undefined,
+): Promise<string[]> {
+  if (!authorId) return [];
+
+  await connectToDatabase();
+
+  const author = await Author.findById(authorId).select("favorites").lean();
+  return (author?.favorites ?? []).map((id) => String(id));
+}
+
+export async function isBlogPostFavorite(
+  authorId: string,
+  blogPostId: string,
+): Promise<boolean> {
+  await connectToDatabase();
+
+  const found = await Author.exists({
+    _id: authorId,
+    favorites: new Types.ObjectId(blogPostId),
+  });
+  return Boolean(found);
+}
+
+export async function getFavoriteBlogPosts(
+  authorId: string,
+  page: number,
+  pageSize: number,
+) {
+  const ids = (await getFavoriteIds(authorId)).reverse();
+  const totalBlogPosts = ids.length;
+  const pageIds = ids.slice((page - 1) * pageSize, page * pageSize);
+
+  const docs = pageIds.length
+    ? await BlogPost.find({
+        _id: { $in: pageIds.map((id) => new Types.ObjectId(id)) },
+      })
+        .select(CARD_FIELDS)
+        .populate("author", "name surname avatar")
+        .lean()
+    : [];
+
+  const byId = new Map(docs.map((doc) => [String(doc._id), doc]));
+  const blogPosts = pageIds
+    .map((id) => byId.get(id))
+    .filter((doc) => doc !== undefined)
+    .map((doc) => toBlogPostCard(doc as unknown as CardSource));
+
+  return {
+    page,
+    pageSize,
+    totalBlogPosts,
+    totalPages: Math.ceil(totalBlogPosts / pageSize),
+    blogPosts,
+  };
+}
