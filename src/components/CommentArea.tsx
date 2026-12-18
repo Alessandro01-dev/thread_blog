@@ -1,12 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { BookmarkPlus, MessageCircle, Share, ThumbsUp } from "lucide-react";
+import { MessageCircle, Share, ThumbsUp } from "lucide-react";
 import toast from "react-hot-toast";
 import { deleteCommentAction } from "@/app/actions/comments";
 import { useWindowSize } from "@/hooks/useWindowSize";
 import type { CommentItem, CurrentUser } from "@/lib/comments";
 import CommentsPanel from "./CommentsPanel";
+import FavoriteButton from "./FavoriteButton";
 
 type Props = {
   blogPostId: string;
@@ -14,6 +15,7 @@ type Props = {
   initialComments: CommentItem[];
   initialTotal: number;
   pageSize: number;
+  isFavorite: boolean;
 };
 
 type CommentsResponse = { comments: CommentItem[]; totalComments: number };
@@ -24,6 +26,7 @@ export default function CommentArea({
   initialComments,
   initialTotal,
   pageSize,
+  isFavorite,
 }: Props) {
   const [show, setShow] = useState(false);
   const [comments, setComments] = useState(initialComments);
@@ -94,7 +97,12 @@ export default function CommentArea({
           </div>
         </div>
         <div className="d-flex align-items-center justify-content-between gap-3">
-          <BookmarkPlus size={22} strokeWidth={1.5} />
+          <FavoriteButton
+            blogPostId={blogPostId}
+            initialIsFavorite={isFavorite}
+            isLoggedIn={Boolean(currentUser)}
+            size={22}
+          />
           <Share size={22} strokeWidth={1.5} />
         </div>
       </div>

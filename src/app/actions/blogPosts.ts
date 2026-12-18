@@ -157,6 +157,10 @@ export async function deleteBlogPostAction(
       { _id: session.user.id },
       { $pull: { blogPosts: post._id } },
     ),
+    Author.updateMany(
+      { favorites: post._id },
+      { $pull: { favorites: post._id } },
+    ),
     deleteImageIfUnused(post.cover, { postId: post._id }),
   ]);
 

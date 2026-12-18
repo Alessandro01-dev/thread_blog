@@ -28,6 +28,7 @@ const authorSchema = new Schema(
     avatar: { type: String },
     blogPosts: [{ type: Schema.Types.ObjectId, ref: "blogPost", default: [] }],
     comments: [{ type: Schema.Types.ObjectId, ref: "comment", default: [] }],
+    favorites: [{ type: Schema.Types.ObjectId, ref: "blogPost", default: [] }],
   },
   { timestamps: true, strict: true },
 );

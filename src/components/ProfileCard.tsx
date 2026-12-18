@@ -3,7 +3,7 @@
 import { useTransition } from "react";
 import Link from "next/link";
 import { Dropdown } from "react-bootstrap";
-import { Edit, LogOut, User } from "lucide-react";
+import { Bookmark, Edit, LogOut, User } from "lucide-react";
 import { logoutAction } from "@/app/actions/auth";
 import Avatar from "./Avatar";
 
@@ -47,6 +47,14 @@ export default function ProfileCard({
         >
           <Edit size={16} />
           Post Article
+        </Dropdown.Item>
+        <Dropdown.Item
+          as={Link}
+          href="/favoritesPage"
+          className="d-flex align-items-center gap-2"
+        >
+          <Bookmark size={16} />
+          Favorites
         </Dropdown.Item>
         <Dropdown.Item
           as={Link}
