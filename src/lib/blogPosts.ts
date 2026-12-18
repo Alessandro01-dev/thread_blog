@@ -2,12 +2,17 @@ import { cache } from "react";
 import { isValidObjectId } from "mongoose";
 import { connectToDatabase } from "@/lib/mongodb";
 import { BlogPost } from "@/models/BlogPost";
+import { createExcerpt } from "@/lib/excerpt";
 import "@/models/Author";
 
 export type BlogPostCard = {
   id: string;
   title: string;
   cover: string;
+  category: string;
+  excerpt: string;
+  readTime: { value: number; unit: string };
+  createdAt: string;
   author: { name: string; surname: string; avatar: string };
 };
 
@@ -61,6 +66,7 @@ export async function getBlogPosts(
       .sort({ createdAt: -1, _id: -1 })
       .skip((page - 1) * pageSize)
       .limit(pageSize)
+      .select("title cover category readTime createdAt content author")
       .populate("author", "name surname avatar")
       .lean(),
     BlogPost.countDocuments(filter),
@@ -72,10 +78,18 @@ export async function getBlogPosts(
       surname: string;
       avatar: string;
     } | null;
+    const createdAt = (doc as unknown as { createdAt: Date }).createdAt;
     return {
       id: String(doc._id),
       title: doc.title,
       cover: doc.cover,
+      category: doc.category,
+      excerpt: createExcerpt(doc.content ?? ""),
+      readTime: {
+        value: doc.readTime?.value ?? 0,
+        unit: doc.readTime?.unit ?? "minutes",
+      },
+      createdAt: new Date(createdAt).toISOString(),
       author: {
         name: author?.name ?? "Unknown",
         surname: author?.surname ?? "",

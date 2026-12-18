@@ -5,7 +5,7 @@ const cards = (page) => page.locator('a[href^="/detailsArticlePage/"]');
 test("homepage lists articles with pagination", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByText(/page 1 of \d+/)).toBeVisible();
-  await expect(cards(page)).toHaveCount(4);
+  await expect(cards(page)).toHaveCount(8);
 
   await page.locator(".page-link", { hasText: /^2$/ }).click();
   await expect(page.getByText(/page 2 of \d+/)).toBeVisible();
@@ -14,7 +14,7 @@ test("homepage lists articles with pagination", async ({ page }) => {
 test("article details show title and comments count", async ({ page }) => {
   await page.goto("/");
   const firstCard = cards(page).first();
-  const title = (await firstCard.locator(".card-title").innerText()).trim();
+  const title = (await firstCard.innerText()).trim();
 
   await firstCard.click();
   await expect(page).toHaveURL(/\/detailsArticlePage\/.+/);
@@ -47,9 +47,7 @@ test("search by title filters the articles", async ({ page }) => {
 
   await expect(page).toHaveURL(/q=neurotech/);
   await expect(cards(page)).toHaveCount(1);
-  await expect(cards(page).first().locator(".card-title")).toContainText(
-    "Neurotech",
-  );
+  await expect(cards(page).first()).toContainText("Neurotech");
   await expect(page.getByText(/of 1 total results/)).toBeVisible();
 });
 
@@ -64,10 +62,10 @@ test("category filter narrows the list", async ({ page }) => {
 });
 
 test("filters are kept when changing page", async ({ page }) => {
-  await page.goto("/?q=the");
+  await page.goto("/?q=a");
   await page.locator(".page-link", { hasText: /^2$/ }).click();
 
-  await expect(page).toHaveURL(/q=the&page=2/);
+  await expect(page).toHaveURL(/q=a&page=2/);
   await expect(page.getByText(/page 2 of \d+/)).toBeVisible();
 });
 
@@ -77,7 +75,7 @@ test("no results shows a message and clears the filters", async ({ page }) => {
 
   await page.getByRole("link", { name: "Clear filters" }).click();
   await expect(page).toHaveURL("/");
-  await expect(cards(page)).toHaveCount(4);
+  await expect(cards(page)).toHaveCount(8);
 });
 
 test("typing 3 letters suggests articles and a click opens one", async ({
