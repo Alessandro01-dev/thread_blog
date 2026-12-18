@@ -2,36 +2,61 @@ import Link from "next/link";
 import type { BlogPostCard } from "@/lib/blogPosts";
 import Avatar from "./Avatar";
 
+const UNIT_LABELS: Record<string, string> = {
+  seconds: "sec",
+  minutes: "min",
+  hours: "h",
+};
+
+function formatDate(iso: string) {
+  return new Date(iso).toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+}
+
 export default function SingleArticleCard({ post }: { post: BlogPostCard }) {
+  const authorName = `${post.author.name} ${post.author.surname}`.trim();
+  const { value, unit } = post.readTime;
+
   return (
-    <div className="col-12 col-sm-6 col-lg-4 col-xl-3">
-      <Link
-        href={`/detailsArticlePage/${post.id}`}
-        className="card article-card-main-container text-decoration-none h-100"
-      >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="card-img-top" src={post.cover} alt="" />
-        <div className="card-body">
-          <div className="card-title h5">{post.title}</div>
-        </div>
-        <div className="card-footer">
-          <div className="d-flex align-items-center gap-3">
-            <div className="article-author-avatar-container">
-              <Avatar
-                name={`${post.author.name} ${post.author.surname}`}
-                src={post.author.avatar}
-                size={40}
-              />
-            </div>
-            <div className="d-flex flex-column">
-              <div>by</div>
-              <h6 className="m-0">
-                {post.author.name} {post.author.surname}
-              </h6>
-            </div>
+    <article className="article-card">
+      <div className="article-card-body">
+        <div className="article-card-meta">
+          <div className="article-author-avatar-container">
+            <Avatar name={authorName} src={post.author.avatar} size={24} />
           </div>
+          <span className="article-card-author">{authorName}</span>
+          <span aria-hidden="true">·</span>
+          <time dateTime={post.createdAt}>{formatDate(post.createdAt)}</time>
         </div>
-      </Link>
-    </div>
+
+        <h2 className="article-card-title">
+          <Link
+            href={`/detailsArticlePage/${post.id}`}
+            className="article-card-link stretched-link"
+          >
+            {post.title}
+          </Link>
+        </h2>
+
+        {post.excerpt && <p className="article-card-excerpt">{post.excerpt}</p>}
+
+        <div className="article-card-footer">
+          <span className="article-card-category">{post.category}</span>
+          <span>
+            {value} {UNIT_LABELS[unit] ?? unit} read
+          </span>
+          <div className="article-card-actions" />
+        </div>
+      </div>
+
+      <div className="article-card-cover">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={post.cover} alt="" />
+      </div>
+    </article>
   );
 }

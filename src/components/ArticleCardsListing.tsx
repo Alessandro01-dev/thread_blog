@@ -4,7 +4,7 @@ import ArticleFilters from "./ArticleFilters";
 import SingleArticleCard from "./SingleArticleCard";
 import CardsListingPagination from "./CardsListingPagination";
 
-const PAGE_SIZE = 4;
+const PAGE_SIZE = 8;
 
 export default async function ArticleCardsListing({
   page,
@@ -29,7 +29,7 @@ export default async function ArticleCardsListing({
   const last = Math.min(page * PAGE_SIZE, totalBlogPosts);
 
   return (
-    <div className="container py-5">
+    <div className="container article-listing py-5">
       <ArticleFilters
         key={`${query}|${activeCategory}`}
         query={query}
@@ -42,7 +42,7 @@ export default async function ArticleCardsListing({
           <p className="text-body-secondary small">
             {`page ${page} of ${totalPages} (${first} - ${last} articles of ${totalBlogPosts} total results)`}
           </p>
-          <div className="row g-3">
+          <div className="article-list">
             {blogPosts.map((post) => (
               <SingleArticleCard key={post.id} post={post} />
             ))}
