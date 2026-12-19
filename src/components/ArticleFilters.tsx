@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useState, useSyncExternalStore } from "react";
 import type { FormEvent, KeyboardEvent } from "react";
 import { useRouter } from "next/navigation";
 import Select from "react-select";
@@ -10,6 +10,16 @@ const MIN_CHARS = 3;
 const DEBOUNCE_MS = 300;
 
 type Suggestion = { id: string; title: string };
+
+const subscribe = () => () => {};
+
+function useIsClient() {
+  return useSyncExternalStore(
+    subscribe,
+    () => true,
+    () => false,
+  );
+}
 
 export default function ArticleFilters({
   query,
@@ -22,6 +32,7 @@ export default function ArticleFilters({
 }) {
   const router = useRouter();
   const listId = useId();
+  const isClient = useIsClient();
   const [text, setText] = useState(query);
   const [isOpen, setIsOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(-1);
@@ -168,17 +179,23 @@ export default function ArticleFilters({
       </div>
 
       <div className="col-12 col-sm-auto filters-category">
-        <Select
-          instanceId="article-category-filter"
-          inputId="article-category-filter"
-          classNamePrefix="react-select"
-          aria-label="Filter by category"
-          options={options}
-          value={options.find((o) => o.value === category) ?? null}
-          onChange={(option) => apply(text, option ? option.value : "")}
-          placeholder="All categories"
-          isClearable
-        />
+        {isClient ? (
+          <Select
+            instanceId="article-category-filter"
+            inputId="article-category-filter"
+            classNamePrefix="react-select"
+            aria-label="Filter by category"
+            options={options}
+            value={options.find((o) => o.value === category) ?? null}
+            onChange={(option) => apply(text, option ? option.value : "")}
+            placeholder="All categories"
+            isClearable
+          />
+        ) : (
+          <div className="form-select text-body-secondary" aria-hidden="true">
+            All categories
+          </div>
+        )}
       </div>
     </form>
   );
