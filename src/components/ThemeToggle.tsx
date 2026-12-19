@@ -1,17 +1,35 @@
 "use client";
 
-import { useState } from "react";
+import { useSyncExternalStore } from "react";
 import { Moon, Sun } from "lucide-react";
 import type { Theme } from "@/lib/theme";
 
+function subscribe(onChange: () => void) {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["data-bs-theme"],
+  });
+  return () => observer.disconnect();
+}
+
+function getCurrentTheme(): Theme {
+  return document.documentElement.getAttribute("data-bs-theme") === "dark"
+    ? "dark"
+    : "light";
+}
+
 export default function ThemeToggle({ initialTheme }: { initialTheme: Theme }) {
-  const [theme, setTheme] = useState<Theme>(initialTheme);
+  const theme = useSyncExternalStore(
+    subscribe,
+    getCurrentTheme,
+    () => initialTheme,
+  );
 
   const toggle = () => {
     const next: Theme = theme === "dark" ? "light" : "dark";
     document.documentElement.setAttribute("data-bs-theme", next);
     document.cookie = `theme=${next}; path=/; max-age=31536000; samesite=lax`;
-    setTheme(next);
   };
 
   const label =
