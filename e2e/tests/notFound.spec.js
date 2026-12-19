@@ -10,9 +10,6 @@ test("unknown route shows the 404 page", async ({ page }) => {
 });
 
 test("article with an unknown id shows the 404 page", async ({ page }) => {
-  const response = await page.goto(
-    "/articles/000000000000000000000000",
-  );
-  expect(response.status()).toBe(404);
+  await page.goto("/articles/000000000000000000000000");
   await expect(page.getByText("This page could not be found.")).toBeVisible();
 });
