@@ -129,7 +129,7 @@ export async function updateBlogPostAction(
   }
 
   revalidatePath("/");
-  revalidatePath(`/detailsArticlePage/${id}`);
+  revalidatePath(`/articles/${id}`);
 
   return { success: true, id };
 }

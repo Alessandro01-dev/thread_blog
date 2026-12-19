@@ -39,7 +39,7 @@ export default function CommentArea({
 
   const fetchComments = async (skip: number, limit: number) => {
     const response = await fetch(
-      `/api/blogPosts/${blogPostId}/comments?skip=${skip}&limit=${limit}`,
+      `/api/articles/${blogPostId}/comments?skip=${skip}&limit=${limit}`,
     );
     if (!response.ok) throw new Error("Unable to load comments");
     return (await response.json()) as CommentsResponse;

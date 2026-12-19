@@ -73,7 +73,7 @@ export default function ArticleFilters({
 
   const openArticle = (id: string) => {
     setIsOpen(false);
-    router.push(`/detailsArticlePage/${id}`);
+    router.push(`/articles/${id}`);
   };
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {

@@ -16,7 +16,7 @@ export default async function EditArticlePage({
   const post = await getBlogPostById(id);
   if (!post) notFound();
 
-  if (post.authorId !== session.user.id) redirect(`/detailsArticlePage/${id}`);
+  if (post.authorId !== session.user.id) redirect(`/articles/${id}`);
 
   return (
     <NewArticleForm

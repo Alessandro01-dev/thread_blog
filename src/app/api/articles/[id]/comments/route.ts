@@ -4,11 +4,11 @@ import { getBlogPostComments } from "@/lib/comments";
 
 export async function GET(
   request: Request,
-  { params }: { params: Promise<{ blogPostId: string }> },
+  { params }: { params: Promise<{ id: string }> },
 ) {
-  const { blogPostId } = await params;
+  const { id } = await params;
 
-  if (!isValidObjectId(blogPostId)) {
+  if (!isValidObjectId(id)) {
     return NextResponse.json(
       { message: "Invalid blog post id" },
       { status: 400 },
@@ -22,6 +22,6 @@ export async function GET(
     Math.max(1, Math.floor(Number(searchParams.get("limit"))) || 2),
   );
 
-  const data = await getBlogPostComments(blogPostId, skip, limit);
+  const data = await getBlogPostComments(id, skip, limit);
   return NextResponse.json(data);
 }

@@ -107,7 +107,7 @@ export default function NewArticleForm({
 
       if (initial) {
         toast.success("Blog post updated successfully!");
-        router.push(`/detailsArticlePage/${initial.id}`);
+        router.push(`/articles/${initial.id}`);
         router.refresh();
       } else {
         toast.success("Blog post created successfully!");
@@ -262,7 +262,7 @@ export default function NewArticleForm({
             </button>
             {initial && (
               <Link
-                href={`/detailsArticlePage/${initial.id}`}
+                href={`/articles/${initial.id}`}
                 className="btn btn-outline-dark w-100 mt-2"
               >
                 Cancel

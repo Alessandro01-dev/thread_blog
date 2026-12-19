@@ -26,7 +26,7 @@ export default async function FavoritesPage({
   );
 
   if (totalPages > 0 && page > totalPages) {
-    redirect(`/favoritesPage?page=${totalPages}`);
+    redirect(`/favorites?page=${totalPages}`);
   }
 
   return (
@@ -51,7 +51,7 @@ export default async function FavoritesPage({
           <CardsListingPagination
             page={page}
             totalPages={totalPages}
-            basePath="/favoritesPage"
+            basePath="/favorites"
           />
         </>
       ) : (

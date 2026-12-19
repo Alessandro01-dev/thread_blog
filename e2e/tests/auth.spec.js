@@ -2,7 +2,7 @@ const { test, expect } = require("@playwright/test");
 const { logIn, signUpAndLogIn } = require("./helpers");
 
 test("guest is redirected from protected page to login", async ({ page }) => {
-  await page.goto("/newArticlePage");
+  await page.goto("/articles/new");
   await expect(page).toHaveURL(/\/login/);
 });
 
@@ -14,8 +14,8 @@ test("wrong credentials show an error", async ({ page }) => {
 
 test("user can sign up, log in and reach protected page", async ({ page }) => {
   await signUpAndLogIn(page);
-  await page.goto("/newArticlePage");
-  await expect(page).toHaveURL("/newArticlePage");
+  await page.goto("/articles/new");
+  await expect(page).toHaveURL("/articles/new");
 });
 
 test("login page offers GitHub and Google sign-in", async ({ page }) => {

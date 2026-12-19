@@ -3,7 +3,7 @@ const { signUpAndLogIn } = require("./helpers");
 
 test("logged user creates an article", async ({ page }) => {
   await signUpAndLogIn(page);
-  await page.goto("/newArticlePage");
+  await page.goto("/articles/new");
 
   await page.locator('input[name="title"]').fill("E2E test article");
   await page.getByText("URL", { exact: true }).click();
@@ -21,7 +21,7 @@ test("logged user creates an article", async ({ page }) => {
 
 test("logged user comments an article", async ({ page }) => {
   await signUpAndLogIn(page);
-  await page.locator('a[href^="/detailsArticlePage/"]').nth(1).click();
+  await page.locator('a.article-card-link').nth(1).click();
 
   await page.locator(".comment-area-container p").click();
   await expect(page.getByText("Comments (10)")).toBeVisible();

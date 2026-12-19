@@ -42,7 +42,7 @@ export default function ProfileCard({
       <Dropdown.Menu>
         <Dropdown.Item
           as={Link}
-          href="/newArticlePage"
+          href="/articles/new"
           className="d-flex align-items-center gap-2"
         >
           <Edit size={16} />
@@ -50,7 +50,7 @@ export default function ProfileCard({
         </Dropdown.Item>
         <Dropdown.Item
           as={Link}
-          href="/favoritesPage"
+          href="/favorites"
           className="d-flex align-items-center gap-2"
         >
           <Bookmark size={16} />
@@ -58,7 +58,7 @@ export default function ProfileCard({
         </Dropdown.Item>
         <Dropdown.Item
           as={Link}
-          href="/profilePage"
+          href="/profile"
           className="d-flex align-items-center gap-2"
         >
           <User size={16} />
