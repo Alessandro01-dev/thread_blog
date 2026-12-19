@@ -27,7 +27,7 @@ async function signUpAndLogIn(page) {
   const email = uniqueEmail();
   await signUp(page, email);
   await logIn(page, email);
-  await expect(page).toHaveURL("/");
+  await expect(page).toHaveURL("/articles");
   return email;
 }
 

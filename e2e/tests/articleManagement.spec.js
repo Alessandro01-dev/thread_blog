@@ -14,7 +14,7 @@ async function createArticle(page, title) {
   await page.getByRole("option").first().click();
   await page.locator(".ql-editor").fill("Content written by Playwright.");
   await page.getByRole("button", { name: "Create Post" }).click();
-  await expect(page).toHaveURL("/");
+  await expect(page).toHaveURL("/articles");
 
   await cards(page).filter({ hasText: title }).click();
   await expect(page).toHaveURL(/\/articles\/.+/);
@@ -23,7 +23,7 @@ async function createArticle(page, title) {
 async function deleteCurrentArticle(page) {
   await page.getByRole("button", { name: "Delete" }).click();
   await page.getByRole("button", { name: "Yes, delete" }).click();
-  await expect(page).toHaveURL("/");
+  await expect(page).toHaveURL("/articles");
 }
 
 test("author edits and deletes own article", async ({ page }) => {

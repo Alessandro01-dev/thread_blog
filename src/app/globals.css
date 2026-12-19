@@ -660,3 +660,64 @@ textarea {
 .search-suggestion[aria-selected="true"] {
   background-color: rgba(var(--app-accent-rgb), 0.15);
 }
+
+/* landing */
+.landing-hero {
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+}
+
+.landing-title {
+  font-size: clamp(3rem, 8vw, 5.5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.landing-subtitle {
+  max-width: 28rem;
+  font-size: 1.25rem;
+  color: var(--bs-secondary-color);
+}
+
+.landing-illustration {
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+  color: var(--bs-body-color);
+}
+
+.illus-accent {
+  fill: var(--app-accent);
+}
+
+.illus-ink {
+  fill: var(--bs-body-color);
+}
+
+.illus-muted {
+  fill: var(--app-border-strong);
+}
+
+.illus-dot {
+  fill: var(--app-accent);
+}
+
+.illus-page-back {
+  fill: var(--app-surface-muted-active);
+  stroke: currentColor;
+  stroke-width: 2.5;
+}
+
+.illus-page {
+  fill: var(--app-surface);
+  stroke: currentColor;
+  stroke-width: 2.5;
+}
+
+.illus-line {
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}

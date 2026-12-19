@@ -73,7 +73,7 @@ export default async function ArticleCardsListing({
         <div className="alert alert-info text-center my-4" role="alert">
           {hasFilters ? (
             <>
-              No articles match your search. <Link href="/">Clear filters</Link>
+              No articles match your search. <Link href="/articles">Clear filters</Link>
             </>
           ) : (
             "No articles found. Check back later for new content!"

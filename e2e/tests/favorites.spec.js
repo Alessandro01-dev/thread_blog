@@ -4,7 +4,7 @@ const { signUpAndLogIn } = require("./helpers");
 test("guest visitors are sent to login when saving an article", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/articles");
   await page.getByRole("button", { name: "Add to favorites" }).first().click();
   await expect(page).toHaveURL(/\/login/);
 });
@@ -20,7 +20,7 @@ test("logged user saves and removes an article from favorites", async ({
   page,
 }) => {
   await signUpAndLogIn(page);
-  await page.goto("/");
+  await page.goto("/articles");
 
   const card = page.locator("article.article-card").first();
   const title = (await card.locator(".article-card-link").innerText()).trim();
@@ -43,7 +43,7 @@ test("logged user saves and removes an article from favorites", async ({
 
 test("bookmark on the article page saves the article", async ({ page }) => {
   await signUpAndLogIn(page);
-  await page.goto("/");
+  await page.goto("/articles");
   await page.locator('a.article-card-link').first().click();
   await expect(page).toHaveURL(/\/articles\/.+/);
 

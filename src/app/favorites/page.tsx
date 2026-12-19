@@ -56,7 +56,7 @@ export default async function FavoritesPage({
         </>
       ) : (
         <div className="alert alert-info text-center my-4" role="alert">
-          No favorites yet. Browse the <Link href="/">articles</Link> and tap
+          No favorites yet. Browse the <Link href="/articles">articles</Link> and tap
           the bookmark to save one.
         </div>
       )}

@@ -128,7 +128,7 @@ export async function updateBlogPostAction(
     await deleteImageIfUnused(previousCover, { postId: post._id });
   }
 
-  revalidatePath("/");
+  revalidatePath("/articles");
   revalidatePath(`/articles/${id}`);
 
   return { success: true, id };
@@ -164,7 +164,7 @@ export async function deleteBlogPostAction(
     deleteImageIfUnused(post.cover, { postId: post._id }),
   ]);
 
-  revalidatePath("/");
+  revalidatePath("/articles");
 
   return { success: true };
 }

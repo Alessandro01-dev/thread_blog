@@ -15,7 +15,7 @@ test("logged user creates an article", async ({ page }) => {
   await page.locator(".ql-editor").fill("Content written by Playwright.");
   await page.getByRole("button", { name: "Create Post" }).click();
 
-  await expect(page).toHaveURL("/");
+  await expect(page).toHaveURL("/articles");
   await expect(page.getByText(/of 51 total results/)).toBeVisible();
 });
 
