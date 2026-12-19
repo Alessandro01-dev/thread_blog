@@ -1,16 +1,18 @@
 "use client";
 
 import { useState } from "react";
-import { MessageCircle, Share, ThumbsUp } from "lucide-react";
+import { MessageCircle, ThumbsUp } from "lucide-react";
 import toast from "react-hot-toast";
 import { deleteCommentAction } from "@/app/actions/comments";
 import { useWindowSize } from "@/hooks/useWindowSize";
 import type { CommentItem, CurrentUser } from "@/lib/comments";
 import CommentsPanel from "./CommentsPanel";
 import FavoriteButton from "./FavoriteButton";
+import ShareButton from "./ShareButton";
 
 type Props = {
   blogPostId: string;
+  title: string;
   currentUser: CurrentUser | null;
   initialComments: CommentItem[];
   initialTotal: number;
@@ -22,6 +24,7 @@ type CommentsResponse = { comments: CommentItem[]; totalComments: number };
 
 export default function CommentArea({
   blogPostId,
+  title,
   currentUser,
   initialComments,
   initialTotal,
@@ -103,7 +106,12 @@ export default function CommentArea({
             isLoggedIn={Boolean(currentUser)}
             size={22}
           />
-          <Share size={22} strokeWidth={1.5} />
+          <ShareButton
+            blogPostId={blogPostId}
+            title={title}
+            size={22}
+            preferNativeShare={!isDesktop}
+          />
         </div>
       </div>
 
