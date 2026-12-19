@@ -593,6 +593,9 @@ textarea {
   --bs-btn-active-color: #fff;
   --bs-btn-active-bg: var(--app-accent);
   --bs-btn-active-border-color: var(--app-accent);
+  --bs-btn-disabled-color: var(--bs-body-color);
+  --bs-btn-disabled-bg: transparent;
+  --bs-btn-disabled-border-color: var(--app-border-strong);
 }
 
 /* dark theme: rich-text editor */
