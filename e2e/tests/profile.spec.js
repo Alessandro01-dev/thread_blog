@@ -4,13 +4,13 @@ const { signUpAndLogIn } = require("./helpers");
 test("guest visitors are redirected from the profile page to login", async ({
   page,
 }) => {
-  await page.goto("/profilePage");
+  await page.goto("/profile");
   await expect(page).toHaveURL(/\/login/);
 });
 
 test("logged user edits name and surname", async ({ page }) => {
   await signUpAndLogIn(page);
-  await page.goto("/profilePage");
+  await page.goto("/profile");
 
   await expect(page.getByLabel("Email")).toBeDisabled();
   await expect(page.getByRole("button", { name: "Remove photo" })).toHaveCount(
@@ -30,7 +30,7 @@ test("profile page is reachable from the profile menu", async ({ page }) => {
   await page.locator(".profile-card-container").click();
   await page.getByRole("link", { name: "Profile" }).click();
 
-  await expect(page).toHaveURL(/\/profilePage/);
+  await expect(page).toHaveURL(/\/profile/);
   await expect(
     page.getByRole("heading", { name: "Your profile" }),
   ).toBeVisible();

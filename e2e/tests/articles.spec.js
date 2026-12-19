@@ -1,6 +1,6 @@
 const { test, expect } = require("@playwright/test");
 
-const cards = (page) => page.locator('a[href^="/detailsArticlePage/"]');
+const cards = (page) => page.locator('a.article-card-link');
 
 test("homepage lists articles with pagination", async ({ page }) => {
   await page.goto("/");
@@ -17,7 +17,7 @@ test("article details show title and comments count", async ({ page }) => {
   const title = (await firstCard.innerText()).trim();
 
   await firstCard.click();
-  await expect(page).toHaveURL(/\/detailsArticlePage\/.+/);
+  await expect(page).toHaveURL(/\/articles\/.+/);
   await expect(
     page.getByRole("heading", { level: 1, name: title }),
   ).toBeVisible();
@@ -95,7 +95,7 @@ test("typing 3 letters suggests articles and a click opens one", async ({
   await expect(option).toBeVisible();
 
   await option.click();
-  await expect(page).toHaveURL(/\/detailsArticlePage\/.+/);
+  await expect(page).toHaveURL(/\/articles\/.+/);
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
     "Neurotech",
   );
@@ -115,7 +115,7 @@ test("suggestions can be used with the keyboard", async ({ page }) => {
 
   await search.press("ArrowDown");
   await search.press("Enter");
-  await expect(page).toHaveURL(/\/detailsArticlePage\/.+/);
+  await expect(page).toHaveURL(/\/articles\/.+/);
 });
 
 test("suggestions respect the selected category", async ({ page }) => {

@@ -9,7 +9,7 @@ import ThemeToggle from "./ThemeToggle";
 import { useScrollDown } from "@/hooks/useScrollDown";
 import type { Theme } from "@/lib/theme";
 
-export default function CustomNavbar({
+export default function Navbar({
   user,
   theme,
 }: {

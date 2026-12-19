@@ -12,7 +12,7 @@ test("guest visitors are sent to login when saving an article", async ({
 test("guest visitors are redirected from the favorites page to login", async ({
   page,
 }) => {
-  await page.goto("/favoritesPage");
+  await page.goto("/favorites");
   await expect(page).toHaveURL(/\/login/);
 });
 
@@ -32,7 +32,7 @@ test("logged user saves and removes an article from favorites", async ({
 
   await page.locator("#profile-dropdown").click();
   await page.getByRole("link", { name: "Favorites" }).click();
-  await expect(page).toHaveURL("/favoritesPage");
+  await expect(page).toHaveURL("/favorites");
   await expect(
     page.getByRole("link", { name: title, exact: true }),
   ).toBeVisible();
@@ -44,8 +44,8 @@ test("logged user saves and removes an article from favorites", async ({
 test("bookmark on the article page saves the article", async ({ page }) => {
   await signUpAndLogIn(page);
   await page.goto("/");
-  await page.locator('a[href^="/detailsArticlePage/"]').first().click();
-  await expect(page).toHaveURL(/\/detailsArticlePage\/.+/);
+  await page.locator('a.article-card-link').first().click();
+  await expect(page).toHaveURL(/\/articles\/.+/);
 
   await page.getByRole("button", { name: "Add to favorites" }).click();
   await expect(

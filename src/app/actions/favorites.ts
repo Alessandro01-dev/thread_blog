@@ -41,7 +41,7 @@ export async function setFavoriteAction(
     );
   }
 
-  revalidatePath("/favoritesPage");
+  revalidatePath("/favorites");
 
   return { isFavorite: Boolean(favorite) };
 }

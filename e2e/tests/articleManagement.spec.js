@@ -1,10 +1,10 @@
 const { test, expect } = require("@playwright/test");
 const { signUpAndLogIn } = require("./helpers");
 
-const cards = (page) => page.locator('a[href^="/detailsArticlePage/"]');
+const cards = (page) => page.locator('a.article-card-link');
 
 async function createArticle(page, title) {
-  await page.goto("/newArticlePage");
+  await page.goto("/articles/new");
   await page.locator('input[name="title"]').fill(title);
   await page.getByText("URL", { exact: true }).click();
   await page
@@ -17,7 +17,7 @@ async function createArticle(page, title) {
   await expect(page).toHaveURL("/");
 
   await cards(page).filter({ hasText: title }).click();
-  await expect(page).toHaveURL(/\/detailsArticlePage\/.+/);
+  await expect(page).toHaveURL(/\/articles\/.+/);
 }
 
 async function deleteCurrentArticle(page) {
@@ -33,13 +33,13 @@ test("author edits and deletes own article", async ({ page }) => {
   await expect(page.getByRole("link", { name: "Edit" })).toBeVisible();
   await page.getByRole("link", { name: "Edit" }).click();
 
-  await expect(page).toHaveURL(/\/editArticlePage\/.+/);
+  await expect(page).toHaveURL(/\/articles\/.+\/edit/);
   const titleInput = page.locator('input[name="title"]');
   await expect(titleInput).toHaveValue("Article to manage");
   await titleInput.fill("Article managed and edited");
   await page.getByRole("button", { name: "Save changes" }).click();
 
-  await expect(page).toHaveURL(/\/detailsArticlePage\/.+/);
+  await expect(page).toHaveURL(/\/articles\/.+/);
   await expect(
     page.getByRole("heading", { level: 1, name: "Article managed and edited" }),
   ).toBeVisible();
@@ -67,10 +67,7 @@ test("other users cannot edit or delete an article", async ({
   await signUpAndLogIn(page);
   await createArticle(page, "Article of another author");
   const articleUrl = page.url();
-  const editUrl = articleUrl.replace(
-    "/detailsArticlePage/",
-    "/editArticlePage/",
-  );
+  const editUrl = `${articleUrl}/edit`;
 
   const otherContext = await browser.newContext();
   const otherPage = await otherContext.newPage();

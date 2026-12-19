@@ -56,7 +56,7 @@ export default function ArticleOwnerActions({ postId }: { postId: string }) {
       ) : (
         <div className="d-flex justify-content-center gap-2">
           <Link
-            href={`/editArticlePage/${postId}`}
+            href={`/articles/${postId}/edit`}
             className="btn btn-outline-dark btn-sm"
           >
             <Pencil size={14} className="me-1" />

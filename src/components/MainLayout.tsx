@@ -1,7 +1,7 @@
 import { auth } from "@/auth";
 import { getTheme } from "@/lib/theme";
-import CustomNavbar from "./CustomNavbar";
-import CustomFooter from "./CustomFooter";
+import Navbar from "./Navbar";
+import Footer from "./Footer";
 
 export default async function MainLayout({
   children,
@@ -16,7 +16,7 @@ export default async function MainLayout({
 
   return (
     <div className="d-flex flex-column min-vh-100">
-      <CustomNavbar user={user} theme={theme} />
+      <Navbar user={user} theme={theme} />
       <div className="container flex-grow-1">
         <div className="row justify-content-center">
           <div className="col-lg-8">
@@ -24,7 +24,7 @@ export default async function MainLayout({
           </div>
         </div>
       </div>
-      <CustomFooter />
+      <Footer />
     </div>
   );
 }

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Logo from "./Logo";
 
-export default function CustomFooter() {
+export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (

@@ -44,7 +44,7 @@ export default function SingleArticleCard({
 
         <h2 className="article-card-title">
           <Link
-            href={`/detailsArticlePage/${post.id}`}
+            href={`/articles/${post.id}`}
             className="article-card-link stretched-link"
           >
             {post.title}
