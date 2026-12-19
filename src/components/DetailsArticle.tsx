@@ -46,6 +46,7 @@ export default async function DetailsArticle({
           <DetailsArticleInfoCard post={post} />
           <CommentArea
             blogPostId={post.id}
+            title={post.title}
             currentUser={currentUser}
             initialComments={initial.comments}
             initialTotal={initial.totalComments}
