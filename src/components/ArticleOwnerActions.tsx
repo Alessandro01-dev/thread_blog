@@ -22,7 +22,7 @@ export default function ArticleOwnerActions({ postId }: { postId: string }) {
         return;
       }
       toast.success("Article deleted");
-      router.push("/");
+      router.push("/articles");
       router.refresh();
     });
   };

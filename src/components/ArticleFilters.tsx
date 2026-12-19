@@ -68,7 +68,7 @@ export default function ArticleFilters({
     if (nextText.trim()) params.set("q", nextText.trim());
     if (nextCategory) params.set("category", nextCategory);
     const search = params.toString();
-    router.push(search ? `/?${search}` : "/");
+    router.push(search ? `/articles?${search}` : "/articles");
   };
 
   const openArticle = (id: string) => {

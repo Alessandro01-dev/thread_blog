@@ -111,7 +111,7 @@ export default function NewArticleForm({
         router.refresh();
       } else {
         toast.success("Blog post created successfully!");
-        router.push("/");
+        router.push("/articles");
       }
     });
   };

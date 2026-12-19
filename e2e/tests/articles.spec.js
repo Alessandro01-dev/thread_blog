@@ -3,7 +3,7 @@ const { test, expect } = require("@playwright/test");
 const cards = (page) => page.locator('a.article-card-link');
 
 test("homepage lists articles with pagination", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/articles");
   await expect(page.getByText(/page 1 of \d+/)).toBeVisible();
   await expect(cards(page)).toHaveCount(8);
 
@@ -12,7 +12,7 @@ test("homepage lists articles with pagination", async ({ page }) => {
 });
 
 test("article details show title and comments count", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/articles");
   const firstCard = cards(page).first();
   const title = (await firstCard.innerText()).trim();
 
@@ -25,7 +25,7 @@ test("article details show title and comments count", async ({ page }) => {
 });
 
 test("comments panel lists comments and loads more", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/articles");
   await cards(page).first().click();
 
   await page.locator(".comment-area-container p").click();
@@ -39,7 +39,7 @@ test("comments panel lists comments and loads more", async ({ page }) => {
 });
 
 test("search by title filters the articles", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/articles");
   await page
     .getByRole("combobox", { name: "Search articles by title" })
     .fill("neurotech");
@@ -52,7 +52,7 @@ test("search by title filters the articles", async ({ page }) => {
 });
 
 test("category filter narrows the list", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/articles");
   await page.getByRole("combobox", { name: "Filter by category" }).click();
   await page.getByRole("option", { name: "Health", exact: true }).click();
 
@@ -62,7 +62,7 @@ test("category filter narrows the list", async ({ page }) => {
 });
 
 test("filters are kept when changing page", async ({ page }) => {
-  await page.goto("/?q=a");
+  await page.goto("/articles?q=a");
   await page.locator(".page-link", { hasText: /^2$/ }).click();
 
   await expect(page).toHaveURL(/q=a&page=2/);
@@ -70,18 +70,18 @@ test("filters are kept when changing page", async ({ page }) => {
 });
 
 test("no results shows a message and clears the filters", async ({ page }) => {
-  await page.goto("/?q=zzzzzz");
+  await page.goto("/articles?q=zzzzzz");
   await expect(page.getByText("No articles match your search.")).toBeVisible();
 
   await page.getByRole("link", { name: "Clear filters" }).click();
-  await expect(page).toHaveURL("/");
+  await expect(page).toHaveURL("/articles");
   await expect(cards(page)).toHaveCount(8);
 });
 
 test("typing 3 letters suggests articles and a click opens one", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/articles");
   const search = page.getByRole("combobox", {
     name: "Search articles by title",
   });
@@ -102,7 +102,7 @@ test("typing 3 letters suggests articles and a click opens one", async ({
 });
 
 test("suggestions can be used with the keyboard", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/articles");
   const search = page.getByRole("combobox", {
     name: "Search articles by title",
   });
@@ -119,7 +119,7 @@ test("suggestions can be used with the keyboard", async ({ page }) => {
 });
 
 test("suggestions respect the selected category", async ({ page }) => {
-  await page.goto("/?category=Science");
+  await page.goto("/articles?category=Science");
   await page
     .getByRole("combobox", { name: "Search articles by title" })
     .fill("neuro");

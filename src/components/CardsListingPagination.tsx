@@ -46,7 +46,7 @@ export default function CardsListingPagination({
   totalPages,
   query = "",
   category = "",
-  basePath = "/",
+  basePath = "/articles",
 }: {
   page: number;
   totalPages: number;

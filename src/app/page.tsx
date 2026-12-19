@@ -1,25 +1,10 @@
-import ArticleCardsListing from "@/components/ArticleCardsListing";
+import { redirect } from "next/navigation";
+import { auth } from "@/auth";
+import LandingHero from "@/components/LandingHero";
 
-type Param = string | string[] | undefined;
+export default async function Home() {
+  const session = await auth();
+  if (session?.user?.id) redirect("/articles");
 
-const single = (value: Param) =>
-  (Array.isArray(value) ? value[0] : value) ?? "";
-
-export default async function Home({
-  searchParams,
-}: {
-  searchParams: Promise<{ page?: Param; q?: Param; category?: Param }>;
-}) {
-  const { page, q, category } = await searchParams;
-  const parsed = Math.floor(Number(single(page)));
-  const currentPage = parsed > 0 ? parsed : 1;
-  const query = single(q).trim().slice(0, 100);
-
-  return (
-    <ArticleCardsListing
-      page={currentPage}
-      query={query}
-      category={single(category)}
-    />
-  );
+  return <LandingHero />;
 }
