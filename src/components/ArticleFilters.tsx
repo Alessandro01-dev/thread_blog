@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useState, useSyncExternalStore } from "react";
-import type { FormEvent, KeyboardEvent } from "react";
+import type { SubmitEvent, KeyboardEvent } from "react";
 import { useRouter } from "next/navigation";
 import Select from "react-select";
 import { Search } from "lucide-react";
@@ -87,7 +87,7 @@ export default function ArticleFilters({
     router.push(`/articles/${id}`);
   };
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsOpen(false);
     apply(text, category);

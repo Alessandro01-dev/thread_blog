@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import type { FormEvent } from "react";
+import type { SubmitEvent } from "react";
 import Link from "next/link";
 import toast from "react-hot-toast";
 import { createCommentAction } from "@/app/actions/comments";
@@ -31,7 +31,7 @@ export default function AddComment({
     );
   }
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!content.trim()) {
       toast.error("Please write something!");

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useTransition } from "react";
-import type { ChangeEvent, FormEvent } from "react";
+import type { ChangeEvent, SubmitEvent } from "react";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 import { updateProfileAction } from "@/app/actions/profile";
@@ -63,7 +63,7 @@ export default function ProfileForm({
     setRemovePhoto(true);
   };
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     setError(null);
 
