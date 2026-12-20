@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import type { ChangeEvent, FormEvent } from "react";
+import type { ChangeEvent, SubmitEvent } from "react";
 import toast from "react-hot-toast";
 import { signupAction } from "@/app/actions/auth";
 
@@ -27,7 +27,7 @@ export default function SignupForm({ onSuccess }: { onSuccess: () => void }) {
     setForm((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (form.password !== form.confirmPassword) return;
 
