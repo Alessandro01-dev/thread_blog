@@ -40,6 +40,14 @@ const confirmIfProduction = async (dbName) => {
   }
 };
 
+const pickRandomLikes = (authors) => {
+  const count = Math.floor(Math.random() * authors.length);
+  return [...authors]
+    .sort(() => Math.random() - 0.5)
+    .slice(0, count)
+    .map((author) => author._id);
+};
+
 const seedDB = async () => {
   try {
     const dbName = getDatabaseName(process.env.DB_URL ?? "");
@@ -72,9 +80,16 @@ const seedDB = async () => {
       ...post,
       author:
         createdAuthors[Math.floor(Math.random() * createdAuthors.length)]._id,
+      likes: pickRandomLikes(createdAuthors),
     }));
     const createdPosts = await BlogPost.create(postsWithAuthors);
-    console.log(`- Created ${createdPosts.length} blog posts`);
+    const totalLikes = createdPosts.reduce(
+      (sum, post) => sum + post.likes.length,
+      0,
+    );
+    console.log(
+      `- Created ${createdPosts.length} blog posts (${totalLikes} likes)`,
+    );
 
     const finalComments = [];
     createdPosts.forEach((post, index) => {

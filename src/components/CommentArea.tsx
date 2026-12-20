@@ -1,13 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { MessageCircle, ThumbsUp } from "lucide-react";
+import { MessageCircle } from "lucide-react";
 import toast from "react-hot-toast";
 import { deleteCommentAction } from "@/app/actions/comments";
 import { useWindowSize } from "@/hooks/useWindowSize";
 import type { CommentItem, CurrentUser } from "@/lib/comments";
 import CommentsPanel from "./CommentsPanel";
 import FavoriteButton from "./FavoriteButton";
+import LikeButton from "./LikeButton";
 import ShareButton from "./ShareButton";
 
 type Props = {
@@ -18,6 +19,8 @@ type Props = {
   initialTotal: number;
   pageSize: number;
   isFavorite: boolean;
+  isLiked: boolean;
+  likesCount: number;
 };
 
 type CommentsResponse = { comments: CommentItem[]; totalComments: number };
@@ -30,6 +33,8 @@ export default function CommentArea({
   initialTotal,
   pageSize,
   isFavorite,
+  isLiked,
+  likesCount,
 }: Props) {
   const [show, setShow] = useState(false);
   const [comments, setComments] = useState(initialComments);
@@ -87,7 +92,13 @@ export default function CommentArea({
     <>
       <div className="comment-area-container d-flex align-items-center justify-content-between border-bottom border-top p-2 mb-5">
         <div className="d-flex align-items-center justify-content-between gap-3">
-          <ThumbsUp size={22} strokeWidth={1.5} />
+          <LikeButton
+            blogPostId={blogPostId}
+            initialIsLiked={isLiked}
+            initialCount={likesCount}
+            isLoggedIn={Boolean(currentUser)}
+            size={22}
+          />
           <div
             className="d-flex align-items-center justify-content-between gap-1"
             role="button"

@@ -1,5 +1,9 @@
 import { auth } from "@/auth";
-import { isBlogPostFavorite, type BlogPostDetails } from "@/lib/blogPosts";
+import {
+  isBlogPostFavorite,
+  isBlogPostLiked,
+  type BlogPostDetails,
+} from "@/lib/blogPosts";
 import { getBlogPostComments, type CurrentUser } from "@/lib/comments";
 import { sanitizeArticleHtml } from "@/lib/sanitize";
 import DetailsArticleInfoCard from "./DetailsArticleInfoCard";
@@ -27,9 +31,12 @@ export default async function DetailsArticle({
     : null;
 
   const isOwner = Boolean(currentUser?.id) && currentUser?.id === post.authorId;
-  const isFavorite = currentUser
-    ? await isBlogPostFavorite(currentUser.id, post.id)
-    : false;
+  const [isFavorite, isLiked] = currentUser
+    ? await Promise.all([
+        isBlogPostFavorite(currentUser.id, post.id),
+        isBlogPostLiked(currentUser.id, post.id),
+      ])
+    : [false, false];
 
   return (
     <div className="container py-5 text-center">
@@ -52,6 +59,8 @@ export default async function DetailsArticle({
             initialTotal={initial.totalComments}
             pageSize={COMMENTS_PAGE_SIZE}
             isFavorite={isFavorite}
+            isLiked={isLiked}
+            likesCount={post.likesCount}
           />
           <div
             className="article-content"
