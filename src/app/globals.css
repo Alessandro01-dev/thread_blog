@@ -725,3 +725,17 @@ textarea {
 .share-toggle::after {
   display: none;
 }
+
+.like-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+}
+
+.like-button:disabled {
+  opacity: 0.6;
+}

@@ -33,6 +33,7 @@ const BlogPostSchema = new Schema(
     },
     author: { type: Schema.Types.ObjectId, ref: "author" },
     comments: [{ type: Schema.Types.ObjectId, ref: "comment", default: [] }],
+    likes: [{ type: Schema.Types.ObjectId, ref: "author", default: [] }],
     content: { type: String, required: true },
   },
   { timestamps: true, strict: true },

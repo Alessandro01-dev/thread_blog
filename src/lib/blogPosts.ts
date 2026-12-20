@@ -128,6 +128,7 @@ export type BlogPostDetails = {
   createdAt: string;
   authorId: string;
   author: { name: string; surname: string; avatar: string };
+  likesCount: number;
 };
 
 export const getBlogPostById = cache(
@@ -166,6 +167,7 @@ export const getBlogPostById = cache(
         surname: author?.surname ?? "",
         avatar: author?.avatar ?? "",
       },
+      likesCount: doc.likes?.length ?? 0,
     };
   },
 );
@@ -190,6 +192,19 @@ export async function isBlogPostFavorite(
   const found = await Author.exists({
     _id: authorId,
     favorites: new Types.ObjectId(blogPostId),
+  });
+  return Boolean(found);
+}
+
+export async function isBlogPostLiked(
+  authorId: string,
+  blogPostId: string,
+): Promise<boolean> {
+  await connectToDatabase();
+
+  const found = await BlogPost.exists({
+    _id: blogPostId,
+    likes: new Types.ObjectId(authorId),
   });
   return Boolean(found);
 }
